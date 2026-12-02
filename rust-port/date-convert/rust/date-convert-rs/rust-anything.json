@@ -1,0 +1,151 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "date-convert.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "date-convert-rs",
+  "exports": [
+    {
+      "name": "sqlToDate",
+      "file": "date-convert.js",
+      "line": 21,
+      "params": [
+        {
+          "name": "sqldate",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "isUTC",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dateToSQL",
+      "file": "date-convert.js",
+      "line": 54,
+      "params": [
+        {
+          "name": "date",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "toUTC",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dateToISO",
+      "file": "date-convert.js",
+      "line": 87,
+      "params": [
+        {
+          "name": "date",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isISODate",
+      "file": "date-convert.js",
+      "line": 106,
+      "params": [
+        {
+          "name": "str",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isoToDate",
+      "file": "date-convert.js",
+      "line": 110,
+      "params": [
+        {
+          "name": "isoDate",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isoToSQL",
+      "file": "date-convert.js",
+      "line": 116,
+      "params": [
+        {
+          "name": "isoDate",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sqlToISO8601",
+      "file": "date-convert.js",
+      "line": 120,
+      "params": [
+        {
+          "name": "sqlDate",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

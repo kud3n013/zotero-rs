@@ -1,0 +1,33 @@
+{
+  "unit": "date-convert.js",
+  "files": 2,
+  "fingerprint": "d174fe95638331e5",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 276,
+  "cases_hash": "7eb908b71754c4e2",
+  "coverage": {
+    "lines": 159,
+    "reached": 146,
+    "files": [
+      {
+        "file": "date-convert.js",
+        "lines": 128,
+        "reached": 123,
+        "missed": "37-38, 49-51"
+      },
+      {
+        "file": "/media/data/Projects/zotero-rs-record/rust-port/date-sql/date-sql.js",
+        "lines": 31,
+        "reached": 23,
+        "missed": "15-16, 29-30, 33-34, 37-38"
+      }
+    ]
+  },
+  "generated": 276,
+  "dropped": 0,
+  "inapplicable": 0
+}

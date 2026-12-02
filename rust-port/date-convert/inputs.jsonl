@@ -1,0 +1,41 @@
+{"fn":"sqlToDate","args":["2016-02-27 22:00:00",true]}
+{"fn":"sqlToDate","args":["2016-02-27 22:00",true]}
+{"fn":"sqlToDate","args":["2016-02-27",true]}
+{"fn":"sqlToDate","args":["2020-02-31 00:00:00",false]}
+{"fn":"sqlToDate","args":["2023-03-26 02:30:00",false]}
+{"fn":"sqlToDate","args":["2023-10-29 02:30:00",false]}
+{"fn":"sqlToDate","args":["-0012-01-01",false]}
+{"fn":"sqlToDate","args":["not-a-date",false]}
+{"fn":"sqlToDate","args":["2020-01-01 00:00:00",false]}
+{"fn":"dateToSQL","args":[{"$date":1456610400000},true]}
+{"fn":"dateToSQL","args":[{"$date":1456610400000},false]}
+{"fn":"dateToSQL","args":[{"$date":1679794200000},false]}
+{"fn":"dateToSQL","args":[null,false]}
+{"fn":"dateToISO","args":[{"$date":1456610400000}]}
+{"fn":"dateToISO","args":[{"$date":1679794200000}]}
+{"fn":"isISODate","args":["2015"]}
+{"fn":"isISODate","args":["2015-04"]}
+{"fn":"isISODate","args":["2015-04-29"]}
+{"fn":"isISODate","args":["2015-04-29T17:28"]}
+{"fn":"isISODate","args":["2015-04-29T17:28Z"]}
+{"fn":"isISODate","args":["2015-04-29T17:28:00.123Z"]}
+{"fn":"isISODate","args":["2015-04-29T17:28:00+02:00"]}
+{"fn":"isISODate","args":["2015-04-29 17:28"]}
+{"fn":"isoToDate","args":["2015"]}
+{"fn":"isoToDate","args":["2015-04"]}
+{"fn":"isoToDate","args":["2015-04-29"]}
+{"fn":"isoToDate","args":["2015-04-29T17:28"]}
+{"fn":"isoToDate","args":["2015-04-29T17:28Z"]}
+{"fn":"isoToDate","args":["2015-04-29T17:28:00+02:00"]}
+{"fn":"isoToDate","args":["2015-04-29 17:28"]}
+{"fn":"isoToDate","args":["2015-99"]}
+{"fn":"isoToSQL","args":["2015-04-29T17:28:00Z"]}
+{"fn":"isoToSQL","args":["2015-04-29T17:28"]}
+{"fn":"isoToSQL","args":["not-a-date"]}
+{"fn":"sqlToISO8601","args":["2020-01-01 12:00:00"]}
+{"fn":"sqlToISO8601","args":["2020-01-01"]}
+{"fn":"sqlToISO8601","args":["2020-00-01"]}
+{"fn":"sqlToISO8601","args":["2020-01-00"]}
+{"fn":"sqlToISO8601","args":["2020-00-01 12:00:00"]}
+{"fn":"sqlToISO8601","args":["0000-00-00"]}
+{"fn":"sqlToISO8601","args":["nope"]}
