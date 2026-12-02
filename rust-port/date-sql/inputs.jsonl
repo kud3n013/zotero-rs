@@ -1,0 +1,44 @@
+{"fn":"isSQLDate","args":["2020-01-31",false]}
+{"fn":"isSQLDate","args":["2020-00-01",false]}
+{"fn":"isSQLDate","args":["2020-00-01",true]}
+{"fn":"isSQLDate","args":["2020-00-01",0]}
+{"fn":"isSQLDate","args":["2020-00-01",""]}
+{"fn":"isSQLDate","args":["2020-00-01","false"]}
+{"fn":"isSQLDate","args":["2020-00-01","0"]}
+{"fn":"isSQLDate","args":["2020-00-01",[]]}
+{"fn":"isSQLDate","args":["2020-00-01",{}]}
+{"fn":"isSQLDate","args":["2020-00-01",null]}
+{"fn":"isSQLDate","args":["2020-00-01",{"$undefined":true}]}
+{"fn":"isSQLDate","args":["-0012-01-01",false]}
+{"fn":"isSQLDate","args":["2020-02-31",false]}
+{"fn":"isSQLDate","args":["2020-01-32",true]}
+{"fn":"isSQLDate","args":["2020-13-01",true]}
+{"fn":"isSQLDate","args":["2020-01-00",true]}
+{"fn":"isSQLDate","args":["0000-01-01",true]}
+{"fn":"isSQLDate","args":["2020-01-31 00:00:00",false]}
+{"fn":"isSQLDate","args":[["2020-01-01"],true]}
+{"fn":"isSQLDate","args":[null,true]}
+{"fn":"isSQLDateTime","args":["2020-01-31 23:59:59"]}
+{"fn":"isSQLDateTime","args":["2020-01-31 23:59"]}
+{"fn":"isSQLDateTime","args":["2020-01-31 24:00:00"]}
+{"fn":"isSQLDateTime","args":["2020-00-01 00:00:00"]}
+{"fn":"isSQLDateTime","args":["2020-01-31 23:60:00"]}
+{"fn":"isSQLDateTime","args":["-0012-01-01 00:00:00"]}
+{"fn":"isSQLDateTimeWithoutSeconds","args":["2020-01-31 23:59"]}
+{"fn":"isSQLDateTimeWithoutSeconds","args":["2020-01-31 23:59:59"]}
+{"fn":"isSQLDateTimeWithoutSeconds","args":["2020-01-31 24:00"]}
+{"fn":"isSQLDateTimeWithoutSeconds","args":["2020-00-01 00:00"]}
+{"fn":"sqlHasYear","args":["2020-01-01"]}
+{"fn":"sqlHasYear","args":["0000-01-01"]}
+{"fn":"sqlHasYear","args":["0000-00-00"]}
+{"fn":"sqlHasYear","args":["-0012-01-01"]}
+{"fn":"sqlHasYear","args":["2020-13-01"]}
+{"fn":"sqlHasYear","args":[["2020-01-01"]]}
+{"fn":"sqlHasMonth","args":["2020-01-00"]}
+{"fn":"sqlHasMonth","args":["2020-00-01"]}
+{"fn":"sqlHasMonth","args":["-0012-01-01"]}
+{"fn":"sqlHasMonth","args":["2020-00-00"]}
+{"fn":"sqlHasDay","args":["2020-01-00"]}
+{"fn":"sqlHasDay","args":["2020-00-01"]}
+{"fn":"sqlHasDay","args":["-0012-01-01"]}
+{"fn":"sqlHasDay","args":["2020-01-31"]}
