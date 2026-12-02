@@ -1,0 +1,276 @@
+{"fn":"sqlToDate","args":[{},null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x","x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],{}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},"x"],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[["a",1],null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[],true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[null,true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,[]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,["a",1]],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,true],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[0,0],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[[3,1,2],null],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"sqlToDate","args":[{},[3,1,2]],"ok":false,"post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x","x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],true],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",true],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],true],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},true],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},null],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,true],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],0],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},true],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,true],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x",{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},true],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{},[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[["a",1],{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[0,["a",1]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":{"b":"c"}},[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[true,"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":["x","X"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,[]],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],null],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[],"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},{}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},{"a":"b"}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,0],"ok":"","post":true}
+{"fn":"dateToSQL","args":[null,true],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[[3,1,2],"x"],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"","post":true}
+{"fn":"dateToSQL","args":[{"a":"b"},[3,1,2]],"ok":"","post":true}
+{"fn":"dateToISO","args":[null],"error":"Cannot read properties of null (reading 'getUTCFullYear')","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[{}],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[0],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[true],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[[]],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[{"a":"b"}],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[{"a":{"b":"c"}}],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[["a",1]],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":["x"],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"dateToISO","args":[[3,1,2]],"error":"date.getUTCFullYear is not a function","error_type":"TypeError","post":true}
+{"fn":"isISODate","args":[{}],"ok":false,"post":true}
+{"fn":"isISODate","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isISODate","args":[null],"ok":false,"post":true}
+{"fn":"isISODate","args":[0],"ok":false,"post":true}
+{"fn":"isISODate","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isISODate","args":[[]],"ok":false,"post":true}
+{"fn":"isISODate","args":[true],"ok":false,"post":true}
+{"fn":"isISODate","args":["x"],"ok":false,"post":true}
+{"fn":"isISODate","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isISODate","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isISODate","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isISODate","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"isoToDate","args":[true],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[null],"error":"Cannot read properties of null (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[[]],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[{"a":"b"}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[0],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[{"a":{"b":"c"}}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[{}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":["x"],"ok":false,"post":true}
+{"fn":"isoToDate","args":[["a",1]],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToDate","args":[[3,1,2]],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[0],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[{"a":"b"}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[["a",1]],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[true],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[{}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[[]],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":["x"],"ok":"","post":true}
+{"fn":"isoToSQL","args":[{"a":{"b":"c"}}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[null],"error":"Cannot read properties of null (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"isoToSQL","args":[[3,1,2]],"error":"isoDate.match is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[true],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[{"a":{"b":"c"}}],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[{"a":"b"}],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[null],"error":"Cannot read properties of null (reading 'substr')","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":["x"],"ok":false,"post":true}
+{"fn":"sqlToISO8601","args":[0],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[[]],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[["a",1]],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[{}],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToISO8601","args":[[3,1,2]],"error":"sqlDate.substr is not a function","error_type":"TypeError","post":true}
+{"fn":"sqlToDate","args":["2016-02-27 22:00:00",true],"ok":{"$date":"2016-02-27T22:00:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["2016-02-27 22:00",true],"ok":{"$date":"2016-02-27T22:00:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["2016-02-27",true],"ok":{"$date":"2016-02-27T00:00:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["2020-02-31 00:00:00",false],"ok":{"$date":"2020-03-02T00:00:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["2023-03-26 02:30:00",false],"ok":{"$date":"2023-03-26T02:30:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["2023-10-29 02:30:00",false],"ok":{"$date":"2023-10-29T02:30:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["-0012-01-01",false],"ok":{"$date":"1900-12-01T00:00:00.000Z"},"post":true}
+{"fn":"sqlToDate","args":["not-a-date",false],"ok":false,"post":true}
+{"fn":"sqlToDate","args":["2020-01-01 00:00:00",false],"ok":{"$date":"2020-01-01T00:00:00.000Z"},"post":true}
+{"fn":"dateToSQL","args":[{"$date":1456610400000},true],"ok":"2016-02-27 22:00:00","post":true}
+{"fn":"dateToSQL","args":[{"$date":1456610400000},false],"ok":"2016-02-27 22:00:00","post":true}
+{"fn":"dateToSQL","args":[{"$date":1679794200000},false],"ok":"2023-03-26 01:30:00","post":true}
+{"fn":"dateToSQL","args":[null,false],"ok":"","post":true}
+{"fn":"dateToISO","args":[{"$date":1456610400000}],"ok":"2016-02-27T22:00:00Z","post":true}
+{"fn":"dateToISO","args":[{"$date":1679794200000}],"ok":"2023-03-26T01:30:00Z","post":true}
+{"fn":"isISODate","args":["2015"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04-29"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04-29T17:28"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04-29T17:28Z"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04-29T17:28:00.123Z"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04-29T17:28:00+02:00"],"ok":true,"post":true}
+{"fn":"isISODate","args":["2015-04-29 17:28"],"ok":false,"post":true}
+{"fn":"isoToDate","args":["2015"],"ok":{"$date":"2015-01-01T00:00:00.000Z"},"post":true}
+{"fn":"isoToDate","args":["2015-04"],"ok":{"$date":"2015-04-01T00:00:00.000Z"},"post":true}
+{"fn":"isoToDate","args":["2015-04-29"],"ok":{"$date":"2015-04-29T00:00:00.000Z"},"post":true}
+{"fn":"isoToDate","args":["2015-04-29T17:28"],"ok":{"$date":"2015-04-29T17:28:00.000Z"},"post":true}
+{"fn":"isoToDate","args":["2015-04-29T17:28Z"],"ok":{"$date":"2015-04-29T17:28:00.000Z"},"post":true}
+{"fn":"isoToDate","args":["2015-04-29T17:28:00+02:00"],"ok":{"$date":"2015-04-29T15:28:00.000Z"},"post":true}
+{"fn":"isoToDate","args":["2015-04-29 17:28"],"ok":false,"post":true}
+{"fn":"isoToDate","args":["2015-99"],"ok":{"$date":"Invalid"},"post":true}
+{"fn":"isoToSQL","args":["2015-04-29T17:28:00Z"],"ok":"2015-04-29 17:28:00","post":true}
+{"fn":"isoToSQL","args":["2015-04-29T17:28"],"ok":"2015-04-29 17:28:00","post":true}
+{"fn":"isoToSQL","args":["not-a-date"],"ok":"","post":true}
+{"fn":"sqlToISO8601","args":["2020-01-01 12:00:00"],"ok":"2020-01-01T12:00:00Z","post":true}
+{"fn":"sqlToISO8601","args":["2020-01-01"],"ok":"2020-01-01","post":true}
+{"fn":"sqlToISO8601","args":["2020-00-01"],"ok":"2020","post":true}
+{"fn":"sqlToISO8601","args":["2020-01-00"],"ok":"2020-01","post":true}
+{"fn":"sqlToISO8601","args":["2020-00-01 12:00:00"],"ok":"2020T12:00:00Z","post":true}
+{"fn":"sqlToISO8601","args":["0000-00-00"],"ok":"0000","post":true}
+{"fn":"sqlToISO8601","args":["nope"],"ok":false,"post":true}
