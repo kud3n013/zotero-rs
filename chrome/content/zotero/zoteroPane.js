@@ -127,6 +127,7 @@ var ZoteroPane = new function () {
 		if (index != -1) {
 			_libraryViews.splice(index, 1);
 		}
+		Zotero.Plugins.notifyLibraryViewUnload(view);
 		if (_activeLibraryView === view) {
 			// Fall back to the most recently selected remaining view
 			_activeLibraryView = _libraryViews.reduce((a, b) => {
@@ -139,7 +140,6 @@ var ZoteroPane = new function () {
 			// Nothing left for the library commands to act on
 			this._updateEnabledActionsForCollectionTreeRows([]);
 			this.updateQuickCopyCommands([]);
-			Zotero.Plugins.notifyMainWindowUnload(window);
 		}
 	};
 	/**
@@ -898,6 +898,7 @@ var ZoteroPane = new function () {
 			ZoteroPane.showRetractionBanner();
 			ZoteroPane.showArchitectureWarning();
 			ZoteroPane.showFileRenamingBanner();
+			ZoteroPane.updateStorageQuotaBanner();
 			ZoteroPane.initSyncReminders(true);
 
 			if (Zotero.Prefs.get('reopenAccountPrefsOnRestart')
@@ -922,6 +923,8 @@ var ZoteroPane = new function () {
 				importer.deleteNonPrimaryFiles();
 			}, 10000);
 		}
+		
+		Zotero.Plugins.notifyMainWindowLoad(window);
 		
 		// Open the window's tabs
 		try {
@@ -1076,6 +1079,7 @@ var ZoteroPane = new function () {
 		this.serializePersist();
 
 		for (let view of this.libraryViews) {
+			Zotero.Plugins.notifyLibraryViewUnload(view);
 			view.uninit();
 		}
 		if (_syncRemindersObserverID) {
@@ -4912,6 +4916,59 @@ var ZoteroPane = new function () {
 	}
 	
 	/**
+	 * Load a URL from a link in a note or document, which can't open internal pages
+	 *
+	 * @param {String} uri
+	 * @param {Object} [options]
+	 * @param {Number} [options.libraryID] - Library of the note the link is in, if any.
+	 *     Without one, opening a local file asks first.
+	 */
+	this.loadLinkURI = function (uri, { libraryID } = {}) {
+		if (/^\s*(chrome|resource):/i.test(uri)) {
+			Zotero.warn(`Not opening internal URL '${uri}' from link`);
+			return;
+		}
+		if (/^\s*file:/i.test(uri)) {
+			this._loadFileLinkURI(uri.trim(), libraryID);
+			return;
+		}
+		this.loadURI(uri);
+	};
+	
+	/**
+	 * Open a local file from a file: link, without running applications or scripts, and ask
+	 * before opening a file from a link outside My Library
+	 */
+	this._loadFileLinkURI = function (uri, libraryID) {
+		let file;
+		try {
+			let nsIURI = Services.io.newURI(uri);
+			if (nsIURI.host) {
+				Zotero.warn(`Not opening remote file URL '${uri}' from link`);
+				return;
+			}
+			file = nsIURI.QueryInterface(Ci.nsIFileURL).file;
+		}
+		catch (e) {
+			Zotero.logError(e);
+			return;
+		}
+		// file:////host/share/ is a UNC path on Windows
+		if (Zotero.isWin && file.path.startsWith('\\\\')) {
+			Zotero.warn(`Not opening remote file URL '${uri}' from link`);
+			return;
+		}
+		if (!file.exists()) {
+			Zotero.warn(`File '${file.path}' not found`);
+			return;
+		}
+		if (!Zotero.FileHandlers.canLaunch(file.path, { libraryID, fromLink: true, window })) {
+			return;
+		}
+		Zotero.launchFile(file.path);
+	};
+	
+	/**
 	 * @return {Promise<Integer|null|false>} - The id of the new note in non-popup mode, null in
 	 *     popup mode (where a note isn't created immediately), or false if library isn't editable
 	 */
@@ -6465,7 +6522,7 @@ var ZoteroPane = new function () {
 		if (!item || !item.isPDFAttachment()) {
 			throw new Error('Item ' + itemID + ' is not a PDF attachment');
 		}
-		let filename = item.attachmentFilename;
+		let filename = Zotero.File.getValidFileName(item.attachmentFilename);
 		
 		var fp = new FilePicker();
 		// TODO: Localize
@@ -6512,7 +6569,9 @@ var ZoteroPane = new function () {
 		if (rv === fp.returnOK || rv === fp.returnReplace) {
 			let folder = fp.file;
 			for (let item of items) {
-				let outputFile = PathUtils.join(folder, item.attachmentFilename);
+				let outputFile = PathUtils.join(
+					folder, Zotero.File.getValidFileName(item.attachmentFilename)
+				);
 				if (await IOUtils.exists(outputFile)) {
 					let newNSIFile = Zotero.File.pathToFile(outputFile);
 					newNSIFile.createUnique(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 0o644);
@@ -7086,6 +7145,55 @@ var ZoteroPane = new function () {
 
 	this.hideArchitectureWarning = function () {
 		Zotero.Banners.hide('architecture-warning-container');
+	};
+	
+	
+	/**
+	 * Show or hide the storage quota banner for the libraries that are over their
+	 * Zotero Storage quota
+	 */
+	this.updateStorageQuotaBanner = function () {
+		let container = document.getElementById('storage-quota-container');
+		let libraryIDs = Zotero.Banners.getStorageQuotaBannerLibraryIDs();
+		if (!libraryIDs.length) {
+			container.setAttribute('collapsed', true);
+			return;
+		}
+		
+		// Groups owned by the current user count against the user's storage
+		let userID = Zotero.Users.getCurrentUserID();
+		let ownStorage = false;
+		let otherGroups = [];
+		for (let libraryID of libraryIDs) {
+			let library = Zotero.Libraries.get(libraryID);
+			if (library.libraryType == 'group' && library.owner != userID) {
+				otherGroups.push(library);
+			}
+			else {
+				ownStorage = true;
+			}
+		}
+		
+		document.getElementById('storage-quota-personal-message').hidden = !ownStorage;
+		let manageLink = document.getElementById('storage-quota-manage');
+		manageLink.hidden = !ownStorage;
+		manageLink.onclick = () => Zotero.Sync.Storage.Mode.ZFS.openStorageSettings();
+		
+		let groupMessage = document.getElementById('storage-quota-group-message');
+		groupMessage.hidden = !otherGroups.length;
+		if (otherGroups.length) {
+			document.l10n.setAttributes(groupMessage, 'storage-quota-banner-group-message', {
+				count: otherGroups.length,
+				ownerCount: new Set(otherGroups.map(group => group.owner)).size,
+				group: otherGroups[0].name
+			});
+		}
+		
+		document.getElementById('storage-quota-close').onclick = () => {
+			Zotero.Banners.deferStorageQuotaBanner();
+		};
+		
+		container.removeAttribute('collapsed');
 	};
 
 	

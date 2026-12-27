@@ -188,6 +188,7 @@ pref("extensions.zotero.sync.reminder.setUp.enabled", true);
 pref("extensions.zotero.sync.reminder.setUp.lastDisplayed", 0);
 pref("extensions.zotero.sync.reminder.autoSync.enabled", true);
 pref("extensions.zotero.sync.reminder.autoSync.lastDisplayed", 0);
+pref("extensions.zotero.sync.reminder.storageQuota.lastDisplayed", 0);
 pref("extensions.zotero.sync.keyStoreMigrateAlertLastShown", 0);
 
 // Proxy
@@ -253,6 +254,7 @@ pref("extensions.zotero.reader.autoDisableTool.image", true);
 pref("extensions.zotero.reader.lastSidebarTab", "annotations");
 pref("extensions.zotero.reader.popupPositions", "{}");
 pref("extensions.zotero.reader.readAloud.highlightGranularity", "sentence");
+pref("extensions.zotero.reader.readAloud.switchedFromPremium", false);
 
 // Set color scheme to auto by default
 pref("browser.theme.toolbar-theme", 2);

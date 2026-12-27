@@ -151,19 +151,19 @@ reader-a11y-annotation-selected = { $type } diuzet.
 -reader-a11y-textual-annotation-instruction = To annotate text via the keyboard, first use “{ reader-find-in-document }” to locate the phrase, and then press { general-key-control }-{ option-or-alt }-{ $number } to turn the search result into an annotation.
 -reader-a11y-annotation-instruction = To add this annotation into the document, focus the document and press { general-key-control }-{ option-or-alt }-{ $number }.
 reader-toolbar-highlight =
-    .aria-description = { -reader-a11y-textual-annotation-instruction(number: 1) }
+    .aria-description = { -reader-a11y-textual-annotation-instruction(number: "1") }
     .title = { reader-highlight-text }
 reader-toolbar-underline =
-    .aria-description = { -reader-a11y-textual-annotation-instruction(number: 2) }
+    .aria-description = { -reader-a11y-textual-annotation-instruction(number: "2") }
     .title = { reader-underline-text }
 reader-toolbar-note =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 3) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "3") }
     .title = { reader-note-annotation }
 reader-toolbar-text =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 4) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "4") }
     .title = { reader-add-text }
 reader-toolbar-area =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 5) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "5") }
     .title = { reader-select-area }
 reader-toolbar-draw =
     .aria-description = This annotation type cannot be created via the keyboard.
@@ -225,13 +225,17 @@ reader-read-aloud-done-button = { general-done }
 reader-read-aloud-add-more-time = Ouzhpennañ muioc'h a amzer
 reader-read-aloud-quota-exceeded-message =
     <add-more-time>{ reader-read-aloud-add-more-time }</add-more-time> or continue reading with { $tier ->
-        [standard] Standard Voices
-       *[local] Local Voices
+        [standard] Standard voices
+       *[local] local voices
     }.
+reader-read-aloud-premium-available = Premium voice time is available again
+reader-read-aloud-premium-resumed = Premium voice time is available again — you’ve been switched back automatically
+reader-read-aloud-premium-switch-back = Switch Back
+reader-read-aloud-premium-dismiss = Dismiss
 reader-read-aloud-error = { general-error }
 reader-read-aloud-error-unknown = Ur fazi dianav 'zo c'hoarvezet.
 reader-read-aloud-error-network = Unable to connect to the Read Aloud service. Please check your internet connection.
-reader-read-aloud-error-daily-limit-exceeded = You have exceeded your daily limit for { -app-name } Voices.
+reader-read-aloud-error-daily-limit-exceeded = You’ve reached your daily limit for { -app-name } Voices. You can continue reading with local voices until the limit resets at { $time }.
 reader-read-aloud-retry = Adklask
 reader-read-aloud-first-run-title = Choose your preferred Read Aloud voice:
 reader-read-aloud-first-run-voice-tier-local-bullet-os-provided = Voices provided by your operating system
@@ -251,11 +255,10 @@ reader-read-aloud-first-run-voice-tier-premium-bullet-account-required = Kont { 
 reader-read-aloud-first-run-voice-tier-premium-bullet-broad-languages = Choaz bras a yezhoù
 reader-read-aloud-first-run-voice-tier-premium-bullet-multilingual = Multilingual support
 reader-read-aloud-first-run-voice-tier-premium-bullet-external-processing = Source text is processed by external text-to-speech providers
-reader-read-aloud-first-run-voice-tier-premium-bullet-subscription-minutes = { -subscription-name } plans include monthly Premium Voice minutes
-reader-read-aloud-first-run-voice-tier-premium-bullet-beta-credits = Request credits for additional minutes during beta
+reader-read-aloud-first-run-voice-tier-premium-bullet-subscription-minutes = { -subscription-name } subscriptions include hours of Premium Voice listening each month
 reader-read-aloud-sample-text = Me zo mouezh lec'hel { $name }
 reader-read-aloud-voices-none-available = Mouezh ebet hegerz
-reader-read-aloud-first-run-no-voices-for-language = { $tier } Voices do not support { $language }.
+reader-read-aloud-first-run-no-voices-for-language = { $tier } voices do not support { $language }.
 reader-read-aloud-region = Rannvro
 reader-read-aloud-region-auto = Emgefreek
 reader-read-aloud-annotation-popup-move = Move annotation by sentence

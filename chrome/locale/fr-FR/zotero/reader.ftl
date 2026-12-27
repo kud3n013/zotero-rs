@@ -153,19 +153,19 @@ reader-a11y-annotation-selected = { $type } sélectionné(e).
 -reader-a11y-textual-annotation-instruction = Pour annoter du texte au clavier, utiliser “{ reader-find-in-document }” pour localiser l'expression, puis appuyer sur { general-key-control }-{ option-or-alt }-{ $number } pour convertir le résultat de recherche en annotation.
 -reader-a11y-annotation-instruction = Pour ajouter cette annotation au document, placer le curseur dans le document et appuyer sur { general-key-control }-{ option-or-alt }-{ $number }.
 reader-toolbar-highlight =
-    .aria-description = { -reader-a11y-textual-annotation-instruction(number: 1) }
+    .aria-description = { -reader-a11y-textual-annotation-instruction(number: "1") }
     .title = { reader-highlight-text }
 reader-toolbar-underline =
-    .aria-description = { -reader-a11y-textual-annotation-instruction(number: 2) }
+    .aria-description = { -reader-a11y-textual-annotation-instruction(number: "2") }
     .title = { reader-underline-text }
 reader-toolbar-note =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 3) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "3") }
     .title = { reader-note-annotation }
 reader-toolbar-text =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 4) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "4") }
     .title = { reader-add-text }
 reader-toolbar-area =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 5) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "5") }
     .title = { reader-select-area }
 reader-toolbar-draw =
     .aria-description = Ce type d'annotation ne peut pas être créé au clavier.
@@ -224,14 +224,18 @@ reader-read-aloud-log-in-button = Se connecter
 reader-read-aloud-done-button = { general-done }
 reader-read-aloud-add-more-time = Ajouter plus de temps
 reader-read-aloud-quota-exceeded-message =
-    <add-more-time>{ reader-read-aloud-add-more-time }</add-more-time> ou continuer la lecture avec { $tier ->
-        [standard] Standard Voices
-       *[local] Local Voices
+    <add-more-time>{ reader-read-aloud-add-more-time }</add-more-time> ou continuez la lecture avec les { $tier ->
+        [standard] voix Standard
+       *[local] voix locales
     }.
+reader-read-aloud-premium-available = Les voix Premium sont à nouveau disponibles.
+reader-read-aloud-premium-resumed = Les voix Premium sont à nouveau disponibles — vous avez été rebasculé automatiquement
+reader-read-aloud-premium-switch-back = Revenir
+reader-read-aloud-premium-dismiss = Ignorer
 reader-read-aloud-error = { general-error }
 reader-read-aloud-error-unknown = Une erreur indéterminée est survenue.
 reader-read-aloud-error-network = Impossible de se connecter au service de lecture à haute voix. Veuillez vérifier votre connexion Internet.
-reader-read-aloud-error-daily-limit-exceeded = Vous avez dépassé votre limite quotidienne pour les voix de { -app-name }.
+reader-read-aloud-error-daily-limit-exceeded = Vous avez atteint votre limite quotidienne pour les voix { -app-name }. Vous pouvez continuer la lecture avec des voix locales jusqu'à la réinitialisation de la limite à { $time }.
 reader-read-aloud-retry = Essayer à nouveau
 reader-read-aloud-first-run-title = Choisissez la voix de lecture à haute voix que vous préférez :
 reader-read-aloud-first-run-voice-tier-local-bullet-os-provided = Voix fournies par votre système d'exploitation
@@ -251,11 +255,10 @@ reader-read-aloud-first-run-voice-tier-premium-bullet-account-required = Nécess
 reader-read-aloud-first-run-voice-tier-premium-bullet-broad-languages = Large choix de langues
 reader-read-aloud-first-run-voice-tier-premium-bullet-multilingual = Prise en charge du multilinguisme
 reader-read-aloud-first-run-voice-tier-premium-bullet-external-processing = Le texte source est traité par des fournisseurs externes de synthèse vocale
-reader-read-aloud-first-run-voice-tier-premium-bullet-subscription-minutes = Les forfaits { -subscription-name } comprennent des minutes de voix Premium mensuelles
-reader-read-aloud-first-run-voice-tier-premium-bullet-beta-credits = Demander des crédits pour obtenir des minutes supplémentaires pendant la phase bêta
+reader-read-aloud-first-run-voice-tier-premium-bullet-subscription-minutes = Les abonnements { -subscription-name } incluent des heures d'écoute avec voix Premium chaque mois
 reader-read-aloud-sample-text = Je suis la voix locale { $name }
 reader-read-aloud-voices-none-available = Aucune voix disponible
-reader-read-aloud-first-run-no-voices-for-language = Les voix { $tier } ne prennent pas en charge le { $language }.
+reader-read-aloud-first-run-no-voices-for-language = Les voix { $tier } ne prennent pas en charge cette langue : { $language }.
 reader-read-aloud-region = Région
 reader-read-aloud-region-auto = Automatique
 reader-read-aloud-annotation-popup-move = Déplacer l'annotation de phrase

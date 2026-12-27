@@ -291,4 +291,119 @@ describe("Note Editor", function () {
 			assert.equal(editorInstance._item.getNote(), '<p>Pending note</p>');
 		});
 	});
+
+	describe("Untrusted content", function () {
+		const PAYLOAD = '<b id="zc-inj">INJ</b><img src="data:," onerror="window.zcInjected = true">';
+
+		afterEach(function () {
+			closeItemTabs(win);
+		});
+
+		async function openNote(html) {
+			let item = new Zotero.Item('note');
+			item.setNote(html);
+			await item.saveTx();
+			let editorInstance = await Zotero.Notes.open(item.id);
+			await editorInstance._initPromise;
+			return editorInstance;
+		}
+
+		function citationHTML(citationItems, text) {
+			let citation = { citationItems, properties: {} };
+			return `<span class="citation" data-citation="${encodeURIComponent(JSON.stringify(citation))}">`
+				+ Zotero.Utilities.htmlSpecialChars(text) + '</span>';
+		}
+
+		async function assertNotInjected(editorInstance) {
+			let doc = editorInstance._iframeWindow.document;
+			await waitForCallback(() => doc.querySelector('.ProseMirror .citation'), 50, 20);
+			// Give a failed image load time to call its error handler
+			await Zotero.Promise.delay(200);
+			assert.isNull(doc.getElementById('zc-inj'));
+			assert.isUndefined(editorInstance._iframeWindow.wrappedJSObject.zcInjected);
+			assert.include(doc.querySelector('.ProseMirror .citation').textContent, 'INJ');
+		}
+
+		it("should render citation item data from the library as text", async function () {
+			let item = await createDataObject('item', { title: '<i>Foo</i> ' + PAYLOAD });
+			let uri = Zotero.URI.getItemURI(item);
+			let editorInstance = await openNote(
+				'<div data-schema-version="9"><p>'
+				+ citationHTML([{ uris: [uri] }], '(Citation)')
+				+ '</p></div>'
+			);
+			await assertNotInjected(editorInstance);
+			let doc = editorInstance._iframeWindow.document;
+			assert.equal(doc.querySelector('.ProseMirror .citation i').textContent, 'Foo');
+		});
+
+		it("should render citation item data stored in the note as text", async function () {
+			let uris = ['http://zotero.org/users/local/abcdefgh/items/ABCD2345'];
+			let citationItems = [{ uris, itemData: { type: 'book', title: PAYLOAD } }];
+			let editorInstance = await openNote(
+				'<div data-schema-version="9" data-citation-items="'
+				+ encodeURIComponent(JSON.stringify(citationItems)) + '"><p>'
+				+ citationHTML([{ uris }], '(Citation)')
+				+ '</p></div>'
+			);
+			await assertNotInjected(editorInstance);
+		});
+
+		it("should insert HTML without running its event handlers", async function () {
+			let editorInstance = await openNote('<p>Test</p>');
+			editorInstance._postMessage({ action: 'insertHTML', pos: null, html: '<p>' + PAYLOAD + '</p>' });
+			let doc = editorInstance._iframeWindow.document;
+			await waitForCallback(() => doc.querySelector('.ProseMirror').textContent.includes('INJ'), 50, 20);
+			await Zotero.Promise.delay(200);
+			assert.isUndefined(editorInstance._iframeWindow.wrappedJSObject.zcInjected);
+		});
+		
+		function sendMessage(editorInstance, message) {
+			return editorInstance._messageHandler({
+				source: editorInstance._iframeWindow,
+				data: { instanceID: editorInstance.instanceID, message }
+			});
+		}
+		
+		it("should insert a dropped note without running its event handlers", async function () {
+			let other = await createDataObject('item', { itemType: 'note', note: '<p>' + PAYLOAD + '</p>' });
+			let editorInstance = await openNote('<p>Test</p>');
+			await sendMessage(editorInstance, { action: 'insertObject', type: 'zotero/item', data: String(other.id) });
+			let doc = editorInstance._iframeWindow.document;
+			await waitForCallback(() => doc.querySelector('.ProseMirror').textContent.includes('INJ'), 50, 20);
+			await Zotero.Promise.delay(200);
+			assert.isUndefined(editorInstance._iframeWindow.wrappedJSObject.zcInjected);
+		});
+		
+		it("should block inline scripts", async function () {
+			let editorInstance = await openNote('<p>Test</p>');
+			let doc = editorInstance._iframeWindow.document;
+			let img = doc.createElement('img');
+			img.setAttribute('onerror', 'window.zcInjected = true');
+			img.src = 'data:,';
+			doc.body.append(img);
+			await Zotero.Promise.delay(200);
+			assert.isUndefined(editorInstance._iframeWindow.wrappedJSObject.zcInjected);
+		});
+		
+		it("shouldn't import an image from a local file", async function () {
+			let file = getTestDataDirectory();
+			file.append('test.png');
+			let importImage = sinon.spy(Zotero.EditorInstance.prototype, '_importImage');
+			let request = sinon.spy(Zotero.HTTP, 'request');
+			try {
+				let editorInstance = await openNote(
+					`<div data-schema-version="9"><p>Test</p><img src="${Zotero.File.pathToFileURI(file.path)}"></div>`
+				);
+				await waitForCallback(() => importImage.called, 50, 100);
+				await importImage.firstCall.returnValue;
+				assert.isFalse(request.called);
+				assert.lengthOf(editorInstance._item.getAttachments(), 0);
+			}
+			finally {
+				importImage.restore();
+				request.restore();
+			}
+		});
+	});
 });

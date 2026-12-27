@@ -49,6 +49,8 @@ general-cancel = Avbryt
 cancel-button =
     .label = { general-cancel }
 general-show-in-library = Vis i bibliotek
+general-open-in-new-tab = Åpne i ny fane
+general-open-in-new-window = Åpne i nytt vindu
 general-restartApp = Start { -app-name } på nytt
 general-restartInTroubleshootingMode = Start på nytt i feilsøkingsmodus
 general-save = Lagre
@@ -64,6 +66,7 @@ general-copy = Kopier
 general-paste = Lim inn
 general-find = Finn
 general-delete = Slett
+general-hide = Skjul
 general-insert = Sett inn
 general-and = og
 general-et-al = et al.
@@ -146,6 +149,10 @@ menu-view-note-tab-font-size =
     .label = Fontstørrelse for notatfane
 menu-show-tabs-menu =
     .label = Vis meny for faner
+menu-new-library-tab =
+    .label = Ny biblioteksfane
+menu-new-window =
+    .label = Nytt vindu
 menu-edit-copy-annotation =
     .label =
         { $count ->
@@ -181,7 +188,7 @@ item-menu-remove-from-recently-read =
 collections-menu-clear-all-last-read =
     .label = Fjern alle sist lest datoer…
 recently-read-clear-all-confirm = Alle sist lest datoer i dette biblioteket vil bli slettet.
-items-list-load-error-plugin = Error loading items list. Disabling the “{ $plugin }” plugin and restarting { -app-name } may fix this.
+items-list-load-error-plugin = Det oppstod en feil ved innlasting av elementlisten. Du kan kanskje løse dette ved å deaktivere "{ $plugin }"-tillegget og starte { -app-name } på nytt.
 items-section-collections-selected =
     { $count ->
         [one] { $count } samling valgt
@@ -214,6 +221,14 @@ items-section-library-sources =
     }
 items-section-library-recently-read = { $library } ({ recently-read })
 items-section-library = { $library }
+collections-menu-open-in-new-tab =
+    .label =
+        { $count ->
+            [one] Åpne i ny fane
+           *[other] Åpne i nye faner
+        }
+collections-menu-open-in-new-window =
+    .label = Åpne i nytt vindu
 collections-menu-rename =
     .label = Endre navn
 edit-saved-search = Rediger lagret søk
@@ -251,6 +266,8 @@ collections-menu-delete-search =
             [one] Slett søk…
            *[other] Slett søk…
         }
+collections-menu-hide =
+    .label = { general-hide }
 collections-delete-title =
     { $count ->
         [one] Slett samling
@@ -326,13 +343,17 @@ item-menu-change-parent-item =
     .label = Endre overordnet element…
 item-menu-relate-items =
     .label = Relater elementer
+item-menu-unrelate-items =
+    .label = Gjør om relaterte elementer
 view-online = Vis på nett
 item-menu-option-view-online =
     .label = { view-online }
 item-button-view-online =
     .tooltiptext = { view-online }
+locate-view-on-service =
+    .label = Vis på { $service }
 file-renaming-file-renamed-to = Fil endret navn til { $filename }
-file-access-error-fs-corrupted = { -os-name } reported that the file or disk is corrupted. Run a disk check on the drive containing the file.
+file-access-error-fs-corrupted = { -os-name } meldte at filen eller disken er skadet. Kjør en diskkontroll på stasjonen der filen ligger.
 itembox-button-options =
     .tooltiptext = Åpne kontekstmenyen
 itembox-button-merge =
@@ -388,9 +409,9 @@ file-interface-items-were-relinked =
         [one] Ett elementer ble koblet sammen
        *[other] { $numRelinked } elementer ble koblet sammen
     }
-import-mendeley-cannot-decrypt = The selected Mendeley database could not be decrypted. This can happen if the database file has been renamed. See <a data-l10n-name="mendeley-import-kb">How do I import a Mendeley library into Zotero?</a> for more information.
-import-mendeley-unsupported = The selected file does not appear to be a Mendeley database. See <a data-l10n-name="mendeley-import-kb">How do I import a Mendeley library into Zotero?</a> for more information.
-import-mendeley-db-in-use = The selected Mendeley database is in use. Please quit Mendeley Desktop and try again.
+import-mendeley-cannot-decrypt = Den valgte Mendeley-databasen kunne ikke dekrypteres. Dette kan skje hvis databasefilen har fått nytt navn. Se<a data-l10n-name="mendeley-import-kb">How do I import a Mendeley library into Zotero?</a> for mer informasjon.
+import-mendeley-unsupported = Den valgte filen ser ikke ut til å være en Mendeley-database. Se <a data-l10n-name="mendeley-import-kb">How do I import a Mendeley library into Zotero?</a> for mer informasjon.
+import-mendeley-db-in-use = Den valgte Mendeley-databasen er i bruk. Vennligst lukk Mendeley Desktop og prøv på nytt.
 file-interface-import-error-translator = Det oppstod en feil ved import av den valgte filen med "{ $translator }". Kontroller at filen er gyldig, og prøv på nytt.
 import-online-intro = I neste trinn blir du bedt om å logge inn på { $targetAppOnline } og gi { -app-name } tilgang. Dette er nødvendig for å importere { $targetApp }-biblioteket ditt til { -app-name }.
 import-online-intro2 = { -app-name } vil aldri se eller lagre passordet ditt { $targetApp }.
@@ -402,6 +423,12 @@ import-online-relink-only =
 import-online-relink-kb = { general-more-information }
 import-online-connection-error = { -app-name } kunne ikke koble til { $targetApp }. Kontroller Internett-tilkoblingen din og prøv igjen.
 tab-title-multiple-collections = Flere
+tabs-reopen-closed-window =
+    .label = Åpne lukket vindu på nytt
+tabs-pin =
+    .label = Fest fane
+tabs-unpin =
+    .label = Fjern festing av fane
 items-table-cell-notes =
     .aria-label =
         { $count ->
@@ -676,6 +703,10 @@ context-notes-search =
     .placeholder = Søk i notater
 context-notes-return-button =
     .aria-label = { general-go-back }
+context-notes-open-in-new-tab =
+    .label = { general-open-in-new-tab }
+context-notes-open-in-new-window =
+    .label = { general-open-in-new-window }
 new-collection = Ny samling...
 menu-new-collection =
     .label = { new-collection }
@@ -691,7 +722,7 @@ show-publications-menuitem =
 attachment-info-title = Tittel
 attachment-info-filename = Filnavn
 attachment-info-accessed = Lest
-attachment-info-pages = Sider
+attachment-info-page-count = Antall sider
 attachment-info-modified = Endret
 attachment-info-index = Indeksert
 attachment-info-convert-note =
@@ -886,35 +917,35 @@ search-conditions-tooltip-fields = Felter:
 search-conditions-collection = Samling
 search-conditions-savedSearch = Lagret søk
 search-conditions-itemTypeID = Elementtype
-search-query-keyword-creator = by
-search-query-keyword-publication = in, publication, journal
+search-query-keyword-creator = av
+search-query-keyword-publication = i, publikasjon, tidsskrift
 search-query-keyword-item-type = type
-search-query-keyword-language = lang
-search-query-keyword-abstract = abstract
-search-query-keyword-fulltext = fulltext, text
-search-query-keyword-date = year
-search-query-keyword-date-before = before
-search-query-keyword-date-after = after, since
-search-query-keyword-date-added = added
-search-query-keyword-date-modified = modified
-search-query-keyword-no-annotations = no annotations
-search-query-keyword-has-annotations = has annotations
-search-query-keyword-no-notes = no notes
-search-query-keyword-has-notes = has notes
-search-query-keyword-no-tags = no tags
-search-query-keyword-has-tags = has tags
-search-query-keyword-no-attachments = no attachments
-search-query-keyword-has-attachments = has attachments
-search-query-keyword-and = and
-search-query-keyword-or = or
-search-query-keyword-no = no
-search-query-keyword-has = has
-search-query-keyword-days = day, days
-search-query-keyword-weeks = week, weeks
-search-query-keyword-months = month, months
-search-query-keyword-years = year, years
-search-query-keyword-range = between 2020 and 2025, from 2020 to 2025, 2020 to 2025
-search-query-keyword-range-excluded = not between 2020 and 2025
+search-query-keyword-language = språk
+search-query-keyword-abstract = sammendrag
+search-query-keyword-fulltext = fulltekst, tekst
+search-query-keyword-date = år
+search-query-keyword-date-before = før
+search-query-keyword-date-after = etter, siden
+search-query-keyword-date-added = lagt til
+search-query-keyword-date-modified = endret
+search-query-keyword-no-annotations = ingen kommentarer
+search-query-keyword-has-annotations = har kommentarer
+search-query-keyword-no-notes = ingen notater
+search-query-keyword-has-notes = har notater
+search-query-keyword-no-tags = ingen emneord
+search-query-keyword-has-tags = har emneord
+search-query-keyword-no-attachments = ingen vedlegg
+search-query-keyword-has-attachments = har vedlegg
+search-query-keyword-and = og
+search-query-keyword-or = eller
+search-query-keyword-no = ingen
+search-query-keyword-has = har
+search-query-keyword-days = dag, dager
+search-query-keyword-weeks = uke, uker
+search-query-keyword-months = måned, måneder
+search-query-keyword-years = år, år
+search-query-keyword-range = mellom 2020 og 2025, fra 2020 til 2025, 2020 til 2025
+search-query-keyword-range-excluded = ikke mellom 2020 og 2025
 search-conditions-tag = Emneord
 search-conditions-numTags = # av emneord
 search-conditions-numNotes = # av notater
@@ -992,6 +1023,10 @@ file-type-ebook = E-bok
 attachment-storage-type-storedFile = Lagret fil
 attachment-storage-type-linkedFile = Lenket fil
 attachment-storage-type-webLink = Nettlenke
+attachment-open-from-link-title = Åpne fil
+attachment-open-from-link-confirm = «{ $filename }» åpnes i et annet program. Åpne kun filer fra personer du stoler på.
+attachment-open-from-link-button = Åpne
+attachment-open-executable = «{ $filename }» kan ikke åpnes fra { -app-name }, fordi det er et program eller et skript.
 post-upgrade-message = Du har blitt oppgradert til <span data-l10n-name="post-upgrade-appver">{ -app-name } { $version }</span>! Lær om <a data-l10n-name="new-features-link">hva som er nytt </a>
 post-upgrade-remind-me-later =
     .label = { general-remind-me-later }
@@ -1010,9 +1045,29 @@ mac-word-plugin-install-dont-ask-again-button =
 mac-word-plugin-install-folder-dialog-title = Installer programtillegget i oppstartmappen til Word
 mac-word-plugin-install-folder-dialog-button = Installer
 mac-word-plugin-install-wrong-folder-selected = Den foreslåtte mappen må velges. Prøv på nytt uten å velge en annen mappe.
+mac-word-plugin-install-folder-missing =
+    { $source ->
+        [settings] Word har ikke fullført konfigurasjonen av oppstartsmappen. Åpne Word én gang, og prøv deretter på nytt.
+       *[annet] Word har ikke fullført konfigurasjonen av oppstartsmappen. Åpne Word én gang, og installer deretter Word-tillegget fra-panelet i innstillingene for { -app-name }.
+    }
+integration-upgrade-template-title = Oppdatering for tillegg er tilgjengelig
+integration-upgrade-template-faster = En oppdatering av { -app-name }-tillegget for Word gjør det mye raskere å oppdatere referanser, spesielt i lange dokumenter. Du må starte Word på nytt etter oppdateringen.
+integration-upgrade-template-outdated = { -app-name } tillegget for { $client } er utdatert.
+integration-upgrade-template-update-button = Oppdater tillegg
 file-renaming-banner-message = { -app-name } synkroniserer nå automatisk filnavnene på vedlegg når du gjør endringer i elementene.
 file-renaming-banner-documentation-link = { general-learn-more }
 file-renaming-banner-settings-link = { general-settings }
+storage-quota-banner-personal-message = Din { -app-name } lagringsplass er full, derfor vil noen filer ikke bli lastet opp.
+storage-quota-banner-group-message =
+    { $count ->
+        [one] Filer kan ikke lastes opp til gruppen «{ $group }», fordi eierens { -app-name }-lagringsplass er full.
+       *[other]
+            { $ownerCount ->
+                [one] Filer kan ikke lastes opp til { $count } grupper fordi eierens { -app-name }-lagringsplass er full.
+               *[other] Filer kan ikke lastes opp til { $count } grupper fordi eiernes { -app-name }-lagringsplass er full.
+            }
+    }
+storage-quota-banner-manage-storage = Behandle lagring
 connector-version-warning = { -app-name } Tilknytter må oppdateres for å fungere med denne versjonen av { -app-name }.
 userjs-pref-warning = Noen { -app-name }-innstillinger er blitt overskrevet ved hjelp av en metode som ikke støttes. { -app-name } vil tilbakestille dem og starte på nytt.
 migrate-extra-fields-progress-headline = Oppdaterer element…
@@ -1036,35 +1091,42 @@ banner-close-button =
     .aria-label = Avvis varsel
 plugins-blocked-plugin =
     .message = Dette programtillegget har blitt deaktivert av { -app-name }.
+plugins-blocked-plugin-reason =
+    .message = Dette tillegget har blit deaktiver av { -app-name }: { $reason }
 data-dir-unsupported-storage = Dette kan skje hvis datamappen til { -app-name } ligger i en mappe i skylagring (OneDrive, Dropbox osv.) eller på en nettverksressurs.
-data-dir-check-parent-write-access = Make sure you have write access to { $path } and that security software isn’t preventing { -app-name } from writing to the disk.
+data-dir-not-writable = { -app-name } kan ikke skrive til { $path }.
+data-dir-use-default-location = Du kan kanskje løse dette ved å bruke standardplasseringen i hjemmemappen din i stedet. Hvis dataene for { -app-name } ligger på den nåværende plasseringen, må du flytte dem til den anbefalte plasseringen før du velger «{ $button }».
+data-dir-check-parent-write-access = Sørg for at du har skrivetilgang til { $path } og at sikkerhetsprogramvaren ikke hindrer { -app-name } i å skrive til disken.
+data-dir-in-installation-dir-selected = Datamappen kan ikke ligge inne i installasjonsmappen { -app-name }.
+data-dir-in-installation-dir-existing = Datakatalogen til { -app-name } ligger i installasjonsmappen til { -app-name }, hvor den kan gå tapt når { -app-name } oppdateres eller avinstalleres.
+startup-error-incomplete-update = En oppdatering av { -app-name } ble ikke installert fullstendig. Last ned og installer { -app-name } på nytt fra { $domain }.
 login-manager-reset = { -app-name } klarte ikke å lese de lagrede påloggingsopplysningene dine, så de er blitt tilbakestilt. Vennligst logg inn på nytt i { preferences-pane-account }-panelet i innstillingene for { -app-name }.
-login-manager-open-profile-directory = Open Profile Directory
+login-manager-open-profile-directory = Åpne proflimappe
 os-keystore-save-failed =
     { PLATFORM() ->
         [macos] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen for å lagre påloggingsopplysningene dine på en sikker måte. Sørg for at nøkkelringen er tilgjengelig, og prøv på nytt.
         [windows] { -app-name } kunne ikke bruke { -os-name }-påloggingsbehandleren til å lagre påloggingsopplysningene dine på en sikker måte. Prøv på nytt eller start { -app-name } på nytt.
-       *[other] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen din for å lagre påloggingsopplysningene dine på en sikker måte. Sørg for at en nøkkelringstjeneste som GNOME Keyring eller KWallet kjører, og prøv på nytt.
+       *[other] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen din for å lagre påloggingsopplysningene dine på en sikker måte. Sørg for at en nøkkelringstjeneste som GNOME Keyring eller KWallet er installert og kjører, og prøv på nytt.
     }
 os-keystore-read-failed =
     { PLATFORM() ->
         [macos] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen for å lese dine lagrede påloggingsopplysninger. Sørg for at nøkkelringen er tilgjengelig, og prøv på nytt.
         [windows] { -app-name } kunne ikke bruke { -os-name }-påloggingsbehandleren til å lese dine lagrede påloggingsopplysninger. Prøv på nytt eller start { -app-name } på nytt.
-       *[other] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen din for å lese de lagrede påloggingsopplysningene dine. Sørg for at en nøkkelringstjeneste som GNOME Keyring eller KWallet kjører, og prøv på nytt.
+       *[other] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen din for å lese de lagrede påloggingsopplysningene dine. Sørg for at en nøkkelringstjeneste som GNOME Keyring eller KWallet er installert og kjører, og prøv på nytt.
     }
 os-keystore-read-unrecoverable =
     { PLATFORM() ->
-        [macos] { -app-name } couldn’t read your saved credentials from the { -os-name } Keychain.
-        [windows] { -app-name } couldn’t read your saved credentials from { -os-name } Credential Manager.
-       *[other] { -app-name } couldn’t read your saved credentials from your { -os-name } keyring.
-    } You’ll need to set up syncing again in the { -app-name } settings.
+        [macOS] { -app-name } klarte ikke å lese de lagrede påloggingsopplysningene dine fra { -os-name }-nøkkelringen.
+        [Windows] { -app-name } klarte ikke å lese de lagrede påloggingsopplysningene dine fra { -os-name }-påloggingsbehandleren.
+       *[other] { -app-name } klarte ikke å lese de lagrede påloggingsopplysningene dine fra { -os-name }-nøkkelringen.
+    } Du må konfigurere synkroniseringen på nytt i innstillingene for { -app-name }.
 os-keystore-save-unencrypted = { -app-name } kan i stedet lagre påloggingsopplysningene dine ukryptert. Alle som har tilgang til { -app-name }-profilmappen din, vil da kunne lese dem.
 os-keystore-save-unencrypted-button = Lagre likevel
 os-keystore-migrate-failed =
     { PLATFORM() ->
-        [macos] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen for å kryptere dine lagrede påloggingsopplysninger. Påloggingsopplysningene dine forblir lagret ukryptert på disken. Sørg for at nøkkelringen din er tilgjengelig, og start { -app-name } på nytt.
-        [windows] { -app-name } klarte ikke å kryptere dine lagrede påloggingsopplysninger. Påloggingsopplysningene dine forblir lagret ukryptert på disken. Start { -app-name } på nytt og prøv igjen.
-       *[other] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen din for å kryptere de lagrede påloggingsopplysningene dine. Påloggingsopplysningene dine forblir lagret ukryptert på disken. Sørg for at en nøkkelringstjeneste som GNOME Keyring eller KWallet kjører, og start { -app-name } på nytt.
+        [macos] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen for å kryptere de lagrede påloggingsopplysningene dine. Påloggingsopplysningene dine forblir lagret ukryptert på disken. Sørg for at nøkkelringen din er tilgjengelig, og start { -app-name } på nytt.
+        [windows] { -app-name } klarte ikke å kryptere de lagrede påloggingsopplysningene dine. Påloggingsopplysningene dine forblir lagret ukryptert på disken. Start { -app-name } på nytt og prøv igjen.
+       *[other] { -app-name } fikk ikke tilgang til { -os-name }-nøkkelringen din for å kryptere de lagrede påloggingsopplysningene dine. Påloggingsopplysningene dine forblir lagret ukryptert på disken. Sørg for at en nøkkelringstjeneste som GNOME Keyring eller KWallet er installert og kjører, og start { -app-name } på nytt.
     }
 search-button =
     .label = Søk
@@ -1183,10 +1245,41 @@ undo-action-convert-to-standalone =
     }
 undo-action-add-related = Legg til relatert
 undo-action-remove-related = Fjern relatert
+undo-action-relate-items = Relater elementer
+undo-action-unrelate-items = Gjør om relaterte elementer
 undo-action-merge-items =
     { $count ->
         [one] Slå sammen element
        *[other] Slå sammen { $count } elementer
+    }
+undo-action-add-annotation =
+    { $count ->
+        [1] Legg til kommentar
+        [one] Legg til { $count } kommentar
+       *[other] Legg til { $count } kommentarer
+    }
+undo-action-edit-annotation =
+    { $count ->
+        [1] Rediger kommentar
+        [one] Rediger { $count } kommentar
+       *[other] Rediger { $count } kommentarer
+    }
+undo-action-delete-annotation =
+    { $count ->
+        [1] Slett kommentar
+        [one] Slett { $count } kommentar
+       *[other] Slett { $count } kommentarer
+    }
+undo-action-convert-annotation =
+    { $count ->
+        [1] Konverter kommentar
+        [one] Konverter { $count } kommentar
+       *[other] Konverter { $count } kommentarer
+    }
+undo-action-merge-annotations =
+    { $count ->
+        [one] Flett  { $count } kommentar
+       *[other] Flett  { $count } kommentarer
     }
 menu-edit-undo-action = Angre { $action }
 menu-edit-redo-action = Gjør om { $action }

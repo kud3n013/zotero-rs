@@ -6,8 +6,8 @@ note-editor-unlink = Retirar ligazón
 note-editor-right-to-left = De dereita a esquerda
 note-editor-left-to-right = De esquerda a dereita
 note-editor-update-notice =
-    This note was edited with a newer version of { -app-name }.
-    Please update { -app-name } to make changes.
+    Esta nota foi editada cunha versión máis recente de { -app-name }.
+    Actualice { -app-name } para facer cambios.
 note-editor-enter-link = Introduce ligazón
 note-editor-heading-1 = Cabeceira 1
 note-editor-heading-2 = Cabeceira 2
@@ -45,7 +45,6 @@ note-editor-show-on-page = Amosar na páxina
 note-editor-add-citation = Engadir cita
 note-editor-remove-citation = Agochar citación
 note-editor-find-and-replace = Atopar e substituír
-note-editor-edit-in-window = Editar en xanelas separadas
 note-editor-apply-annotation-colors = Amosar cores de citacións
 note-editor-remove-annotation-colors = Agochar cores de citacións
 note-editor-add-citations = Amosar anotacións de citacións
@@ -63,6 +62,6 @@ note-editor-insert-column-after = Inserir columna á dereita
 note-editor-delete-row = Eliminar fila
 note-editor-delete-column = Eliminar columna
 note-editor-delete-table = Eliminar táboa
-note-editor-link-popup-appeared = Link popup appeared. Use Shift-Tab to navigate it.
-note-editor-citation-popup-appeared = Citation popup appeared. Use Shift-Tab to navigate it.
+note-editor-link-popup-appeared = Abriuse a ventá emerxente de ligazón. Empregue Maiús-Tab para navegar.
+note-editor-citation-popup-appeared = Abriuse a ventá emerxente de cita. Empregue Maiús-Tab para navegar.
 note-editor-toggle-context-pane = Alternar panel de contexto

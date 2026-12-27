@@ -128,6 +128,31 @@ describe("Zotero.FileHandlers", () => {
 			readerOpenSpy.restore();
 		});
 
+		it("should not pass a non-integer annotation pageIndex to an external handler", async function () {
+			let pdf = await importFileAttachment('wonderland_short.pdf');
+			let annotation = await createAnnotation('highlight', pdf);
+			let position = JSON.parse(annotation.annotationPosition);
+			position.pageIndex = '1" & (do shell script "true") & "';
+			annotation.annotationPosition = JSON.stringify(position);
+			await annotation.saveTx();
+			let wasRun = false;
+			Zotero.FileHandlers._mockHandlers = {
+				pdf: [
+					{
+						name: /mock/,
+						async open(path, { page }) {
+							assert.isUndefined(page);
+							wasRun = true;
+						}
+					}
+				]
+			};
+			Zotero.Prefs.set('fileHandler.pdf', 'mock');
+
+			await Zotero.FileHandlers.open(pdf, { location: { annotationID: annotation.key } });
+			assert.isTrue(wasRun);
+		});
+
 		it("should fall back to fallback handler when location is passed", async function () {
 			let pdf = await importFileAttachment('wonderland_short.pdf');
 			let wasRun = false;
@@ -191,6 +216,79 @@ describe("Zotero.FileHandlers", () => {
 			readerOpenSpy.restore();
 			launchFileStub.restore();
 			getSystemHandlerStub.restore();
+		});
+		
+		describe("launching a file", function () {
+			var launchFileStub;
+			
+			beforeEach(function () {
+				launchFileStub = sinon.stub(Zotero, 'launchFile');
+			});
+			
+			afterEach(function () {
+				launchFileStub.restore();
+			});
+			
+			async function importExecutableAttachment() {
+				let attachment = await importFileAttachment('test.txt', {
+					contentType: 'application/octet-stream'
+				});
+				if (Zotero.isWin) {
+					await attachment.renameAttachmentFile('test.exe');
+				}
+				else {
+					await IOUtils.setPermissions(attachment.getFilePath(), 0o755);
+				}
+				return attachment;
+			}
+			
+			it("shouldn't launch an executable file from a link", async function () {
+				let attachment = await importExecutableAttachment();
+				let promise = waitForDialog(function (dialogWin) {
+					assert.include(
+						dialogWin.document.getElementById('infoBody').textContent,
+						PathUtils.filename(attachment.getFilePath())
+					);
+				});
+				let result = await Zotero.FileHandlers.open(attachment, { fromLink: true });
+				await promise;
+				assert.isFalse(result);
+				assert.isFalse(launchFileStub.called);
+			});
+			
+			it("shouldn't launch an executable file opened directly", async function () {
+				let attachment = await importExecutableAttachment();
+				let promise = waitForDialog(function (dialogWin) {
+					assert.include(
+						dialogWin.document.getElementById('infoBody').textContent,
+						PathUtils.filename(attachment.getFilePath())
+					);
+				});
+				let result = await Zotero.FileHandlers.open(attachment);
+				await promise;
+				assert.isFalse(result);
+				assert.isFalse(launchFileStub.called);
+			});
+			
+			it("should ask before launching a file from a link in a group library", async function () {
+				let group = await getGroup();
+				let attachment = await importFileAttachment('test.txt', {
+					libraryID: group.libraryID,
+					contentType: 'text/plain'
+				});
+				
+				let promise = waitForDialog(null, 'cancel');
+				let result = await Zotero.FileHandlers.open(attachment, { fromLink: true });
+				await promise;
+				assert.isFalse(result);
+				assert.isFalse(launchFileStub.called);
+				
+				promise = waitForDialog();
+				result = await Zotero.FileHandlers.open(attachment, { fromLink: true });
+				await promise;
+				assert.isTrue(result);
+				assert.isTrue(launchFileStub.calledOnceWith(attachment.getFilePath()));
+			});
 		});
 	});
 });

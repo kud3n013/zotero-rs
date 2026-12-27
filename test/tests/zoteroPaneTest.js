@@ -488,8 +488,97 @@ describe("ZoteroPane", function () {
 			stub.restore();
 		});
 	})
-	
-	
+
+
+	describe("#loadLinkURI()", function () {
+		it("shouldn't open chrome: or resource: URLs in the viewer", function () {
+			var stub = sinon.stub(Zotero, 'openInViewer');
+			try {
+				zp.loadLinkURI('chrome://zotero/content/debugViewer.html');
+				zp.loadLinkURI('resource://zotero/reader/reader.html');
+				assert.isFalse(stub.called);
+			}
+			finally {
+				stub.restore();
+			}
+		});
+
+		describe("file: URLs", function () {
+			var launchFileStub;
+			var launchURLStub;
+
+			beforeEach(function () {
+				launchFileStub = sinon.stub(Zotero, 'launchFile');
+				launchURLStub = sinon.stub(Zotero, 'launchURL');
+			});
+
+			afterEach(function () {
+				launchFileStub.restore();
+				launchURLStub.restore();
+			});
+
+			it("should open a local file", async function () {
+				let path = PathUtils.join(await getTempDirectory(), 'test.txt');
+				await Zotero.File.putContentsAsync(path, 'Test');
+				zp.loadLinkURI(
+					Zotero.File.pathToFileURI(path),
+					{ libraryID: Zotero.Libraries.userLibraryID }
+				);
+				assert.isTrue(launchFileStub.calledOnceWith(path));
+				assert.isFalse(launchURLStub.called);
+			});
+			
+			it("should ask before opening a local file from a group library", async function () {
+				let group = await getGroup();
+				let path = PathUtils.join(await getTempDirectory(), 'test.txt');
+				await Zotero.File.putContentsAsync(path, 'Test');
+				
+				let promise = waitForDialog(null, 'cancel');
+				zp.loadLinkURI(Zotero.File.pathToFileURI(path), { libraryID: group.libraryID });
+				await promise;
+				assert.isFalse(launchFileStub.called);
+				
+				promise = waitForDialog();
+				zp.loadLinkURI(Zotero.File.pathToFileURI(path), { libraryID: group.libraryID });
+				await promise;
+				assert.isTrue(launchFileStub.calledOnceWith(path));
+				assert.isFalse(launchURLStub.called);
+			});
+
+			it("shouldn't open an executable file", async function () {
+				let path = await getTempDirectory();
+				if (Zotero.isWin) {
+					path = PathUtils.join(path, 'test.bat');
+					await Zotero.File.putContentsAsync(path, 'echo Test');
+				}
+				else {
+					path = PathUtils.join(path, 'test.sh');
+					await Zotero.File.putContentsAsync(path, 'echo Test');
+					await IOUtils.setPermissions(path, 0o755);
+				}
+
+				let promise = waitForDialog(function (dialogWin) {
+					assert.include(
+						dialogWin.document.getElementById('infoBody').textContent,
+						PathUtils.filename(path)
+					);
+				});
+				zp.loadLinkURI(Zotero.File.pathToFileURI(path));
+				await promise;
+				assert.isFalse(launchFileStub.called);
+				assert.isFalse(launchURLStub.called);
+			});
+
+			it("shouldn't open a file on another host", function () {
+				zp.loadLinkURI('file://example.com/share/test.txt');
+				zp.loadLinkURI('file:////example.com/share/test.txt');
+				assert.isFalse(launchFileStub.called);
+				assert.isFalse(launchURLStub.called);
+			});
+		});
+	});
+
+
 	describe("#addNoteFromAnnotationsFromSelected()", function () {
 		it("should create a single note within a selected regular item for all child attachments", async function () {
 			var item = await createDataObject('item');
@@ -2877,6 +2966,229 @@ describe("ZoteroPane", function () {
 			zp.serializePersist(null);
 			let values = JSON.parse(Zotero.Prefs.get('pane.persist'));
 			assert.deepEqual(values['zotero-collections-pane'], { width: '321' });
+		});
+	});
+	
+	describe("Storage quota banner", function () {
+		var container;
+		
+		function makeQuotaError(libraryID) {
+			var e = new Zotero.Error("Over quota", "ZFS_OVER_QUOTA");
+			e.errorType = 'warning';
+			e.libraryID = libraryID;
+			return e;
+		}
+		
+		async function clickManageStorage() {
+			var openStorageSettings = sinon.spy(Zotero.Sync.Storage.Mode.ZFS, 'openStorageSettings');
+			try {
+				doc.getElementById('storage-quota-manage').click();
+				await openStorageSettings.firstCall.returnValue;
+			}
+			finally {
+				openStorageSettings.restore();
+			}
+		}
+		
+		before(function () {
+			container = doc.getElementById('storage-quota-container');
+		});
+		
+		beforeEach(function () {
+			Zotero.Sync.Storage.Local.storageQuotaBanner = true;
+		});
+		
+		afterEach(function () {
+			Zotero.Sync.Storage.Local.storageQuotaBanner = false;
+			Zotero.Banners._storageQuotaErrors.clear();
+			Zotero.Prefs.clear('sync.reminder.storageQuota.lastDisplayed');
+			zp.updateStorageQuotaBanner();
+			Zotero.Sync.Runner.updateIcons([]);
+		});
+		
+		it("should show a quota error in the banner instead of the sync error icon until dismissed", async function () {
+			var icon = doc.getElementById('zotero-tb-sync-error');
+			Zotero.Sync.Runner.addError(makeQuotaError(userLibraryID));
+			await Zotero.Sync.Runner.end({ background: true });
+			
+			assert.isFalse(container.hasAttribute('collapsed'));
+			assert.isFalse(doc.getElementById('storage-quota-manage').hidden);
+			assert.isTrue(icon.hidden);
+			
+			doc.getElementById('storage-quota-close').click();
+			assert.isTrue(container.hasAttribute('collapsed'));
+			assert.isFalse(icon.hidden);
+		});
+		
+		it("should show a quota error in the sync error icon if the server doesn't enable the banner", async function () {
+			Zotero.Sync.Storage.Local.storageQuotaBanner = false;
+			var icon = doc.getElementById('zotero-tb-sync-error');
+			Zotero.Sync.Runner.addError(makeQuotaError(userLibraryID));
+			await Zotero.Sync.Runner.end({ background: true });
+			
+			assert.isTrue(container.hasAttribute('collapsed'));
+			assert.isFalse(icon.hidden);
+		});
+		
+		it("should hide the banner after a file sync without a quota error", function () {
+			Zotero.Banners.updateStorageQuota([makeQuotaError(userLibraryID)], []);
+			assert.isFalse(container.hasAttribute('collapsed'));
+			
+			Zotero.Banners.updateStorageQuota([], [userLibraryID]);
+			assert.isTrue(container.hasAttribute('collapsed'));
+		});
+		
+		it("should only offer to manage storage for groups the user owns", async function () {
+			var ownedGroup = await createGroup();
+			ownedGroup.owner = Zotero.Users.getCurrentUserID();
+			await ownedGroup.saveTx();
+			var otherGroup = await createGroup();
+			otherGroup.owner = Zotero.Users.getCurrentUserID() + 1;
+			await otherGroup.saveTx();
+			
+			var manageLink = doc.getElementById('storage-quota-manage');
+			var groupMessage = doc.getElementById('storage-quota-group-message');
+			
+			Zotero.Banners.updateStorageQuota([makeQuotaError(otherGroup.libraryID)], []);
+			assert.isTrue(manageLink.hidden);
+			assert.isFalse(groupMessage.hidden);
+			
+			Zotero.Banners.updateStorageQuota([makeQuotaError(ownedGroup.libraryID)], [otherGroup.libraryID]);
+			assert.isFalse(manageLink.hidden);
+			assert.isTrue(groupMessage.hidden);
+			
+			await ownedGroup.eraseTx();
+			await otherGroup.eraseTx();
+		});
+		
+		it("should retry uploads to the user's storage after Manage Storage is clicked", async function () {
+			await Zotero.Users.setCurrentUsername('testuser');
+			var ownedGroup = await createGroup();
+			ownedGroup.owner = Zotero.Users.getCurrentUserID();
+			await ownedGroup.saveTx();
+			var otherGroup = await createGroup();
+			otherGroup.owner = Zotero.Users.getCurrentUserID() + 1;
+			await otherGroup.saveTx();
+			var skippedGroup = await createGroup();
+			skippedGroup.owner = Zotero.Users.getCurrentUserID();
+			await skippedGroup.saveTx();
+			Zotero.Prefs.set('sync.librariesToSkip', `["G${skippedGroup.id}"]`);
+			
+			var storageRemaining = Zotero.Sync.Storage.Local.storageRemainingForLibrary;
+			var userLibraryID = Zotero.Libraries.userLibraryID;
+			for (let libraryID of [userLibraryID, ownedGroup.libraryID, otherGroup.libraryID]) {
+				storageRemaining.set(libraryID, 0);
+			}
+			var loadURI = sinon.stub(zp, 'loadURI');
+			var setSyncTimeout = sinon.stub(Zotero.Sync.Runner, 'setSyncTimeout');
+			var getAPIKey = sinon.stub(Zotero.Sync.Data.Local, 'getAPIKey').resolves('key');
+			var createWebSession = sinon.stub(Zotero.Sync.APIClient.prototype, 'createWebSession')
+				.resolves(null);
+			
+			try {
+				Zotero.Banners.updateStorageQuota([makeQuotaError(userLibraryID)], []);
+				await clickManageStorage();
+				assert.ok(loadURI.calledOnce);
+				var params = new URL(loadURI.firstCall.args[0]).searchParams;
+				assert.isFalse(params.has('token'));
+				assert.equal(params.get('clientUserID'), Zotero.Users.getCurrentUserID());
+				assert.equal(params.get('clientUsername'), 'testuser');
+				assert.isFalse(storageRemaining.has(userLibraryID));
+				assert.isFalse(storageRemaining.has(ownedGroup.libraryID));
+				assert.isTrue(storageRemaining.has(otherGroup.libraryID));
+				assert.isFalse(setSyncTimeout.called);
+				
+				win.dispatchEvent(new Event('activate'));
+				assert.ok(setSyncTimeout.calledOnce);
+				assert.sameMembers(
+					setSyncTimeout.firstCall.args[2].fileLibraries,
+					[userLibraryID, ownedGroup.libraryID]
+				);
+			}
+			finally {
+				loadURI.restore();
+				setSyncTimeout.restore();
+				getAPIKey.restore();
+				createWebSession.restore();
+				storageRemaining.delete(otherGroup.libraryID);
+				Zotero.Prefs.clear('sync.librariesToSkip');
+				await ownedGroup.eraseTx();
+				await otherGroup.eraseTx();
+				await skippedGroup.eraseTx();
+			}
+		});
+		
+		it("should include a web session token in the Manage Storage link", async function () {
+			await Zotero.Users.setCurrentUsername('testuser');
+			var loadURI = sinon.stub(zp, 'loadURI');
+			var getAPIKey = sinon.stub(Zotero.Sync.Data.Local, 'getAPIKey').resolves('key');
+			var createWebSession = sinon.stub(Zotero.Sync.APIClient.prototype, 'createWebSession')
+				.resolves('abc/123');
+			
+			try {
+				Zotero.Banners.updateStorageQuota([makeQuotaError(userLibraryID)], []);
+				await clickManageStorage();
+				assert.ok(createWebSession.calledOnceWith(Zotero.Users.getCurrentUserID(), 'storage'));
+				var url = new URL(loadURI.firstCall.args[0]);
+				assert.equal(url.origin + url.pathname, ZOTERO_CONFIG.STORAGE_SETTINGS_URL);
+				assert.deepEqual(
+					[...url.searchParams],
+					[
+						['token', 'abc/123'],
+						['clientUserID', Zotero.Users.getCurrentUserID().toString()],
+						['clientUsername', 'testuser']
+					]
+				);
+			}
+			finally {
+				loadURI.restore();
+				getAPIKey.restore();
+				createWebSession.restore();
+			}
+		});
+		
+		it("should open the plain Manage Storage link if the API key can't be read", async function () {
+			var loadURI = sinon.stub(zp, 'loadURI');
+			var getAPIKey = sinon.stub(Zotero.Sync.Data.Local, 'getAPIKey').rejects(new Error("Locked"));
+			
+			try {
+				Zotero.Banners.updateStorageQuota([makeQuotaError(userLibraryID)], []);
+				await clickManageStorage();
+				assert.ok(loadURI.calledOnce);
+				var params = new URL(loadURI.firstCall.args[0]).searchParams;
+				assert.isFalse(params.has('token'));
+				assert.equal(params.get('clientUserID'), Zotero.Users.getCurrentUserID());
+			}
+			finally {
+				loadURI.restore();
+				getAPIKey.restore();
+			}
+		});
+		
+		it("should ignore repeated Manage Storage clicks while waiting for a token", async function () {
+			var loadURI = sinon.stub(zp, 'loadURI');
+			var getAPIKey = sinon.stub(Zotero.Sync.Data.Local, 'getAPIKey').resolves('key');
+			var deferred = Zotero.Promise.defer();
+			var createWebSession = sinon.stub(Zotero.Sync.APIClient.prototype, 'createWebSession')
+				.returns(deferred.promise);
+			var openStorageSettings = sinon.spy(Zotero.Sync.Storage.Mode.ZFS, 'openStorageSettings');
+			
+			try {
+				Zotero.Banners.updateStorageQuota([makeQuotaError(userLibraryID)], []);
+				var manageLink = doc.getElementById('storage-quota-manage');
+				manageLink.click();
+				manageLink.click();
+				deferred.resolve('abc');
+				await Promise.all(openStorageSettings.returnValues);
+				assert.ok(createWebSession.calledOnce);
+				assert.ok(loadURI.calledOnce);
+			}
+			finally {
+				loadURI.restore();
+				getAPIKey.restore();
+				createWebSession.restore();
+				openStorageSettings.restore();
+			}
 		});
 	});
 })

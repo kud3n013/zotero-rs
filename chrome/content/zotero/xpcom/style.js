@@ -291,6 +291,24 @@ Zotero.Styles = new function () {
 	};
 	
 	/**
+	 * Whether a URL points to a style in the Zotero Style Repository
+	 *
+	 * @param {String} url
+	 * @return {Boolean}
+	 */
+	this.isRepositoryURL = function (url) {
+		try {
+			url = new URL(url);
+		}
+		catch {
+			return false;
+		}
+		return ['http:', 'https:'].includes(url.protocol)
+			&& ['zotero.org', 'www.zotero.org'].includes(url.host)
+			&& url.pathname.startsWith('/styles/');
+	};
+	
+	/**
 	 * Installs a style file, getting the contents of an nsIFile and showing appropriate
 	 * error messages
 	 * @param {Object} style - An object with one of the following properties
@@ -301,8 +319,12 @@ Zotero.Styles = new function () {
 	 * @param {String} origin The origin of the style, either a filename or URL, to be
 	 *     displayed in dialogs referencing the style
 	 * @param {Boolean} [silent=false] Skip prompts
+	 * @param {Object} [options]
+	 * @param {Boolean} [options.replace=true] Replace an installed style with the same ID,
+	 *     file name, or title. If false, an installed style with the same ID is used as is,
+	 *     and a different style with the same file name or title causes an error.
 	 */
-	this.install = async function (style, origin, silent=false) {
+	this.install = async function (style, origin, silent = false, { replace = true } = {}) {
 		var warnDeprecated;
 		if (style instanceof Components.interfaces.nsIFile) {
 			warnDeprecated = true;
@@ -322,7 +344,9 @@ Zotero.Styles = new function () {
 			else if (style.url) {
 				style.string = await Zotero.File.getContentsFromURLAsync(style.url);
 			}
-			var { styleTitle, styleID } = await _install(style.string, origin, false, silent);
+			var { styleTitle, styleID } = await _install(
+				style.string, origin, false, silent, replace
+			);
 		}
 		catch (error) {
 			// Unless user cancelled, show an alert with the error
@@ -354,9 +378,11 @@ Zotero.Styles = new function () {
 	 *     displayed in dialogs referencing the style
 	 * @param {Boolean} [hidden] Whether style is to be hidden.
 	 * @param {Boolean} [silent=false] Skip prompts
+	 * @param {Boolean} [replace=true] Replace an installed style with the same ID, file name,
+	 *     or title
 	 * @return {Promise}
 	 */
-	var _install = async function (style, origin, hidden, silent=false) {
+	var _install = async function (style, origin, hidden, silent = false, replace = true) {
 		if (!_initialized) await Zotero.Styles.init();
 		
 		var existingFile, destFile, source;
@@ -435,6 +461,19 @@ Zotero.Styles = new function () {
 			}
 		}
 		
+		if (!replace && (existingFile || existingTitle)) {
+			if (_styles[styleID]) {
+				Zotero.debug(`Style ${styleID} is already installed -- not replacing`);
+				return {
+					styleTitle: existingTitle,
+					styleID
+				};
+			}
+			throw new Zotero.Exception.Alert("styles.installError", origin,
+				"styles.install.title",
+				`A different style with the file name or title of ${styleID} is already installed`);
+		}
+		
 		// display a dialog to tell the user we're about to install the style
 		if(hidden) {
 			destFile = destFileHidden;
@@ -485,7 +524,15 @@ Zotero.Styles = new function () {
 			if(source.substr(0, 7) === "http://" || source.substr(0, 8) === "https://") {
 				try {
 					let xmlhttp = await Zotero.HTTP.request("GET", source);
-					await _install(xmlhttp.responseText, origin, true);
+					let parentDoc = parser.parseFromString(xmlhttp.responseText, "application/xml");
+					let parentID = Zotero.Utilities.xpathText(parentDoc,
+						'/csl:style/csl:info[1]/csl:id[1]', Zotero.Styles.ns);
+					if (parentID !== source) {
+						throw new Zotero.Exception.Alert("styles.installError", origin,
+							"styles.install.title",
+							`Parent style at ${source} has a different ID (${parentID})`);
+					}
+					await _install(xmlhttp.responseText, origin, true, silent, false);
 				}
 				catch (e) {
 					if (typeof e === "object" && e instanceof Zotero.Exception.Alert) {
@@ -665,6 +712,8 @@ Zotero.Styles = new function () {
  * @property {Zotero.CSL} csl The Zotero.CSL object used to format using this style
  * @property {Boolean} hidden True if this style is hidden in style selection dialogs, false if it
  *	is not
+ * @property {Zotero.Style} [parentStyle] The parent of a dependent style, if the parent isn't
+ *	installed
  */
 Zotero.Style = function (style, path) {
 	if (typeof style != "string") {
@@ -732,6 +781,15 @@ Zotero.Style = function (style, path) {
 }
 
 /**
+ * Get the parent of a dependent style
+ *
+ * @return {Zotero.Style|false} parentStyle if set, or else the installed style with the parent's ID
+ */
+Zotero.Style.prototype._getParent = function () {
+	return this.parentStyle || Zotero.Styles.get(this.source);
+};
+
+/**
  * The style's own default-locale, falling back to the parent's for dependent
  * styles that don't specify their own. citeproc-js parses the parent's XML and
  * will honor the parent's default-locale over any user-selected locale unless
@@ -741,7 +799,7 @@ Object.defineProperty(Zotero.Style.prototype, 'effectiveLocale', {
 	get: function () {
 		if (this.locale) return this.locale;
 		if (this.source) {
-			let parent = Zotero.Styles.get(this.source);
+			let parent = this._getParent();
 			if (parent) return parent.locale;
 		}
 		return null;
@@ -772,10 +830,9 @@ Zotero.Style.prototype.getCiteProc = function (locale, format, options = {}) {
 	format = format || 'text';
 	automaticJournalAbbreviations = !!automaticJournalAbbreviations;
 
-	// We can cache the Engine instance if this is an installed style. The output
-	// format is excluded from the cache key because setOutputFormat() can switch
-	// it cheaply.
-	let cacheKey = cache && this.path
+	// The output format is excluded from the cache key because setOutputFormat()
+	// can switch it cheaply
+	let cacheKey = cache
 		? JSON.stringify({ locale, automaticJournalAbbreviations })
 		: null;
 	if (cacheKey && this._cachedEngines.has(cacheKey)) {
@@ -796,7 +853,7 @@ Zotero.Style.prototype.getCiteProc = function (locale, format, options = {}) {
 	// determine version of parent style
 	var overrideLocale = false; // to force dependent style locale
 	if(this.source) {
-		var parentStyle = Zotero.Styles.get(this.source);
+		var parentStyle = this._getParent();
 		if(!parentStyle) {
 			throw new Error(
 				'Style references ' + this.source + ', but this style is not installed',
@@ -924,7 +981,7 @@ Zotero.Style.prototype.__defineGetter__("class",
 function () {
 	if(this.source) {
 		// use class from source style
-		var parentStyle = Zotero.Styles.get(this.source);
+		var parentStyle = this._getParent();
 		if(!parentStyle) {
 			throw new Error('Style references missing parent ' + this.source);
 		}
@@ -942,7 +999,7 @@ Zotero.Style.prototype.__defineGetter__("hasBibliography",
 function () {
 	if(this.source) {
 		// use hasBibliography from source style
-		var parentStyle = Zotero.Styles.get(this.source);
+		var parentStyle = this._getParent();
 		if(!parentStyle) {
 			throw new Error('Style references missing parent ' + this.source);
 		}
@@ -958,7 +1015,7 @@ Zotero.Style.prototype.__defineGetter__("usesAbbreviation",
  */
 function () {
 	if(this.source) {
-		var parentStyle = Zotero.Styles.get(this.source);
+		var parentStyle = this._getParent();
 		if(!parentStyle) return false;
 		return parentStyle.usesAbbreviation;
 	}
@@ -973,7 +1030,7 @@ Zotero.Style.prototype.__defineGetter__("independentFile",
 function () {
 	if(this.source) {
 		// parent/child
-		var formatCSL = Zotero.Styles.get(this.source);
+		var formatCSL = this._getParent();
 		if(!formatCSL) {
 			throw new Error('Style references missing parent ' + this.source);
 		}
@@ -991,6 +1048,7 @@ function () {
 Zotero.Style.prototype.getXML = function () {
 	var indepFile = this.independentFile;
 	if(indepFile) return Zotero.File.getContents(indepFile);
+	if (this.source) return this._getParent().getXML();
 	return this.string;
 };
 

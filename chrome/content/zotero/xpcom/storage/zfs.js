@@ -32,6 +32,74 @@ Zotero.Sync.Storage.Mode.ZFS = function (options) {
 	this.apiClient = options.apiClient;
 	this.retryDelay = options.retryDelay !== undefined ? options.retryDelay : 2000;
 };
+
+/**
+ * Open the zotero.org storage settings page in the default browser
+ *
+ * Since the user might increase their quota, this also clears the last-known remaining storage
+ * for libraries that count against the user's storage and syncs their files again when the user
+ * returns to Zotero
+ */
+Zotero.Sync.Storage.Mode.ZFS.openStorageSettings = async function () {
+	let ZFS = Zotero.Sync.Storage.Mode.ZFS;
+	// Ignore repeated clicks while waiting for a token
+	if (ZFS._openingStorageSettings) {
+		return;
+	}
+	ZFS._openingStorageSettings = true;
+	let url = new URL(ZOTERO_CONFIG.STORAGE_SETTINGS_URL);
+	let userID = Zotero.Users.getCurrentUserID();
+	let username = Zotero.Users.getCurrentUsername();
+	// Include a single-use web session token from the API, if available
+	try {
+		let apiKey = userID && await Zotero.Sync.Data.Local.getAPIKey();
+		if (apiKey) {
+			let client = Zotero.Sync.Runner.getAPIClient({ apiKey });
+			let token = await client.createWebSession(userID, 'storage');
+			if (token) {
+				url.searchParams.set('token', token);
+			}
+		}
+	}
+	catch (e) {
+		Zotero.logError(e);
+	}
+	finally {
+		ZFS._openingStorageSettings = false;
+	}
+	if (userID) {
+		url.searchParams.set('clientUserID', userID);
+	}
+	// Lets the login page prefill the username if the user isn't logged in
+	if (username) {
+		url.searchParams.set('clientUsername', username);
+	}
+	let libraryIDs = [Zotero.Libraries.userLibraryID];
+	for (let group of Zotero.Groups.getAll()) {
+		if (userID && group.owner == userID) {
+			libraryIDs.push(group.libraryID);
+		}
+	}
+	for (let libraryID of libraryIDs) {
+		Zotero.Sync.Storage.Local.storageRemainingForLibrary.delete(libraryID);
+	}
+	let win = Services.wm.getMostRecentWindow("navigator:browser");
+	win.addEventListener('activate', () => {
+		// TODO: Remove once the sync runner removes skipped libraries from background syncs
+		let syncLibraryIDs = Zotero.Sync.Data.Local.filterSkippedLibraries(
+			libraryIDs.map(id => Zotero.Libraries.get(id)).filter(Boolean)
+		).map(library => library.libraryID);
+		if (!syncLibraryIDs.length) {
+			return;
+		}
+		Zotero.Sync.Runner.setSyncTimeout(1, false, {
+			libraries: syncLibraryIDs,
+			fileLibraries: syncLibraryIDs
+		});
+	}, { once: true });
+	win.ZoteroPane.loadURI(url.href, { metaKey: true, ctrlKey: true, shiftKey: true });
+};
+
 Zotero.Sync.Storage.Mode.ZFS.prototype = {
 	mode: "zfs",
 	name: "ZFS",
@@ -608,6 +676,10 @@ Zotero.Sync.Storage.Mode.ZFS.prototype = {
 			let quota = req.getResponseHeader('Zotero-Storage-Quota');
 			Zotero.Sync.Storage.Local.storageRemainingForLibrary.set(item.libraryID, quota - usage);
 			
+			// The server decides whether quota errors appear in the banner or the sync error icon
+			Zotero.Sync.Storage.Local.storageQuotaBanner
+				= req.getResponseHeader('Zotero-Storage-Banner') == '1';
+			
 			throw await this._getQuotaError(item);
 		}
 	},
@@ -1026,11 +1098,7 @@ Zotero.Sync.Storage.Mode.ZFS.prototype = {
 			text = Zotero.getString('sync.storage.error.zfs.personalQuotaReached1') + "\n\n"
 					+ Zotero.getString('sync.storage.error.zfs.personalQuotaReached2');
 			buttonText = Zotero.getString('sync.storage.openAccountSettings');
-			buttonCallback = function () {
-				let url = "https://www.zotero.org/settings/storage";
-				let win = Services.wm.getMostRecentWindow("navigator:browser");
-				win.ZoteroPane.loadURI(url, { metaKey: true, ctrlKey: true, shiftKey: true });
-			}
+			buttonCallback = Zotero.Sync.Storage.Mode.ZFS.openStorageSettings;
 		}
 		
 		var filename = item.attachmentFilename;
@@ -1048,6 +1116,7 @@ Zotero.Sync.Storage.Mode.ZFS.prototype = {
 			}
 		);
 		e.errorType = 'warning';
+		e.libraryID = item.libraryID;
 		return e;
 	}
 }
