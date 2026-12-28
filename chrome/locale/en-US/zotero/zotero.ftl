@@ -1163,6 +1163,11 @@ attachment-storage-type-storedFile = Stored File
 attachment-storage-type-linkedFile = Linked File
 attachment-storage-type-webLink = Web Link
 
+attachment-open-from-link-title = Open File
+attachment-open-from-link-confirm = “{ $filename }” will open in another application. Only open files from people you trust.
+attachment-open-from-link-button = Open
+attachment-open-executable = “{ $filename }” can’t be opened from { -app-name } because it’s an application or script.
+
 post-upgrade-message = You’ve been upgraded to <span data-l10n-name="post-upgrade-appver">{ -app-name } { $version }</span>! Learn about <a data-l10n-name="new-features-link">what’s new</a>.
 post-upgrade-remind-me-later =
     .label = { general-remind-me-later }
@@ -1197,6 +1202,18 @@ integration-upgrade-template-update-button = Update Plugin
 file-renaming-banner-message = { -app-name } now automatically keeps attachment filenames in sync as you make changes to items.
 file-renaming-banner-documentation-link = { general-learn-more }
 file-renaming-banner-settings-link = { general-settings }
+
+storage-quota-banner-personal-message = Your { -app-name } Storage is full, so some files aren’t being uploaded.
+storage-quota-banner-group-message =
+    { $count ->
+        [one] Files can’t be uploaded to the group “{ $group }” because the owner’s { -app-name } Storage is full.
+       *[other]
+            { $ownerCount ->
+                [one] Files can’t be uploaded to { $count } groups because the owner’s { -app-name } Storage is full.
+               *[other] Files can’t be uploaded to { $count } groups because the owners’ { -app-name } Storage is full.
+            }
+    }
+storage-quota-banner-manage-storage = Manage Storage
 
 connector-version-warning = The { -app-name } Connector must be updated to work with this version of { -app-name }.
 

@@ -151,19 +151,19 @@ reader-a11y-annotation-selected = { $type } valgt.
 -reader-a11y-textual-annotation-instruction = For å kommentere tekst via tastaturet, bruk først «{ reader-find-in-document }» for å finne frasen, og trykk deretter { general-key-control }-{ option-or-alt }-{ $number } for å gjøre søkeresultatet om til en kommentar.
 -reader-a11y-annotation-instruction = For å legge til denne kommentaren i dokumentet, fokuserer du på dokumentet og trykker { general-key-control }-{ option-or-alt }-{ $number }.
 reader-toolbar-highlight =
-    .aria-description = { -reader-a11y-textual-annotation-instruction(number: 1) }
+    .aria-description = { -reader-a11y-textual-annotation-instruction(number: "1") }
     .title = { reader-highlight-text }
 reader-toolbar-underline =
-    .aria-description = { -reader-a11y-textual-annotation-instruction(number: 2) }
+    .aria-description = { -reader-a11y-textual-annotation-instruction(number: "2") }
     .title = { reader-underline-text }
 reader-toolbar-note =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 3) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "3") }
     .title = { reader-note-annotation }
 reader-toolbar-text =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 4) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "4") }
     .title = { reader-add-text }
 reader-toolbar-area =
-    .aria-description = { -reader-a11y-annotation-instruction(number: 5) }
+    .aria-description = { -reader-a11y-annotation-instruction(number: "5") }
     .title = { reader-select-area }
 reader-toolbar-draw =
     .aria-description = Denne type kommentar kan ikke opprettes ved hjelp av tastaturet.
@@ -222,13 +222,17 @@ reader-read-aloud-done-button = { general-done }
 reader-read-aloud-add-more-time = Legg til mer tid
 reader-read-aloud-quota-exceeded-message =
     <add-more-time>{ reader-read-aloud-add-more-time }</add-more-time> eller fortsett å lese med { $tier ->
-        [standard] Standard Voices
-       *[lokal] Local Voices
+        [standard] standardstemmer
+       *[local] lokale stemmer
     }.
+reader-read-aloud-premium-available = Premiumstemme tid er tilgjengelig igjen
+reader-read-aloud-premium-resumed = Premiumstemme tid er tilgjengelig igjen — du er automatisk blitt satt tilbake til denne ordningen
+reader-read-aloud-premium-switch-back = Bytt tilbake
+reader-read-aloud-premium-dismiss = Avvis
 reader-read-aloud-error = { general-error }
 reader-read-aloud-error-unknown = En ukjent feil har oppstått.
 reader-read-aloud-error-network = Kan ikke koble til høytlesingstjenesten. Sjekk internettforbindelsen din.
-reader-read-aloud-error-daily-limit-exceeded = Du har overskredet den daglige grensen din for stemmer i { -app-name }.
+reader-read-aloud-error-daily-limit-exceeded = Du har nådd din daglige grense for { -app-name }-stemmer. Du kan fortsette å lese med lokale stemmer inntil grensen nullstilles klokka { $time }.
 reader-read-aloud-retry = Prøv på nytt
 reader-read-aloud-first-run-title = Velg den foretrukne høytlesningsstemmen din:
 reader-read-aloud-first-run-voice-tier-local-bullet-os-provided = Stemmer levert av operativsystemet ditt
@@ -248,11 +252,10 @@ reader-read-aloud-first-run-voice-tier-premium-bullet-account-required = Krever 
 reader-read-aloud-first-run-voice-tier-premium-bullet-broad-languages = Bredt språkvalg
 reader-read-aloud-first-run-voice-tier-premium-bullet-multilingual = Flerspråklig støtte
 reader-read-aloud-first-run-voice-tier-premium-bullet-external-processing = Kildeteksten behandles av eksterne tekst-til-tale-leverandører
-reader-read-aloud-first-run-voice-tier-premium-bullet-subscription-minutes = { -subscription-name }-abonnementene inkluderer månedlige minutter med premium stemme
-reader-read-aloud-first-run-voice-tier-premium-bullet-beta-credits = Be om kreditt for ekstra minutter under betatestingen
+reader-read-aloud-first-run-voice-tier-premium-bullet-subscription-minutes = { -subscription-name }-abonnementene inkluderer flere timer med premiumstemme-lytting hver måned
 reader-read-aloud-sample-text = Jeg er den lokale stemmen { $name }
 reader-read-aloud-voices-none-available = Ingen stemmer tilgjengelig
-reader-read-aloud-first-run-no-voices-for-language = { $tier } stemmer støtter ikke { $language }.
+reader-read-aloud-first-run-no-voices-for-language = { $tier }-stemmer støtter ikke { $language }.
 reader-read-aloud-region = Område
 reader-read-aloud-region-auto = Automatisk
 reader-read-aloud-annotation-popup-move = Flytt kommentar per setning

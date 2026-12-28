@@ -747,7 +747,7 @@ class EditorInstance {
 					let { url } = message;
 					let zp = this._getMainWindow()?.ZoteroPane;
 					if (zp) {
-						zp.loadURI(url);
+						zp.loadLinkURI(url, { libraryID: this._item.libraryID });
 					}
 					return;
 				}
@@ -957,6 +957,17 @@ class EditorInstance {
 			blob = this._dataURLtoBlob(src);
 		}
 		else if (download) {
+			let scheme;
+			try {
+				scheme = new URL(src).protocol;
+			}
+			catch (e) {
+				return;
+			}
+			if (scheme != 'http:' && scheme != 'https:') {
+				return;
+			}
+			
 			let res;
 
 			try {
@@ -1012,7 +1023,7 @@ class EditorInstance {
 						menuitem.toggleAttribute('checked', !!item.checked);
 						menuitem.addEventListener('command', () => {
 							if (item.name === 'insertImage') {
-								return this._iframeWindow.eval('openImageFilePicker()');
+								return this._iframeWindow.wrappedJSObject.openImageFilePicker();
 							}
 							this._postMessage({
 								action: 'contextMenuAction',
@@ -1664,12 +1675,12 @@ class EditorInstance {
 		lastParentParentID = null;
 		for (let group of groups) {
 			if (multipleParentParent && group.parentParentTitle && lastParentParentID !== group.parentParentID) {
-				html += `<h2>${group.parentParentTitle}</h2>\n`;
+				html += `<h2>${Zotero.Utilities.htmlSpecialChars(group.parentParentTitle)}</h2>\n`;
 			}
 			lastParentParentID = group.parentParentID;
 			// If attachment doesn't have a parent or there are more attachments with the same parent, show attachment title
 			if (!group.parentParentID || groups.filter(x => x.parentParentID === group.parentParentID).length > 1) {
-				html += `<h3>${group.parentTitle}</h3>\n`;
+				html += `<h3>${Zotero.Utilities.htmlSpecialChars(group.parentTitle)}</h3>\n`;
 			}
 			let { html: _html, citationItems: _citationItems } = Zotero.EditorInstanceUtilities.serializeAnnotations(group.jsonAnnotations, true);
 			html += _html + '\n';
@@ -1802,10 +1813,10 @@ class EditorInstanceUtilities {
 				let height = Math.round(rectHeight * width / rectWidth);
 				// if imageAttachmentKey is provided, use it in the HTML, otherwise use data:image/... string as src
 				if (annotation.imageAttachmentKey) {
-					imageHTML = `<img data-attachment-key="${annotation.imageAttachmentKey}" width="${width}" height="${height}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}"/>`;
+					imageHTML = `<img data-attachment-key="${Zotero.Utilities.htmlSpecialChars(annotation.imageAttachmentKey)}" width="${width}" height="${height}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}"/>`;
 				}
 				else {
-					imageHTML = `<img class="${annotation.type}" src="${annotation.image}" width="${width}" height="${height}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}"/>`;
+					imageHTML = `<img class="${Zotero.Utilities.htmlSpecialChars(annotation.type)}" src="${Zotero.Utilities.htmlSpecialChars(annotation.image)}" width="${width}" height="${height}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}"/>`;
 				}
 			}
 			else if (annotation.type === 'image') {
@@ -1815,8 +1826,8 @@ class EditorInstanceUtilities {
 			// Text
 			if (annotation.text) {
 				let text = this._transformTextToHTML(annotation.text.trim());
-				highlightHTML = `<span class="${annotation.type}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}">${text}</span>`;
-				quotedHighlightHTML = `<span class="${annotation.type}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}">${Zotero.getString('punctuation.openingQMark')}${text}${Zotero.getString('punctuation.closingQMark')}</span>`;
+				highlightHTML = `<span class="${Zotero.Utilities.htmlSpecialChars(annotation.type)}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}">${text}</span>`;
+				quotedHighlightHTML = `<span class="${Zotero.Utilities.htmlSpecialChars(annotation.type)}" data-annotation="${encodeURIComponent(JSON.stringify(storedAnnotation))}">${Zotero.getString('punctuation.openingQMark')}${text}${Zotero.getString('punctuation.closingQMark')}</span>`;
 			}
 
 			// Note
@@ -1844,13 +1855,13 @@ class EditorInstanceUtilities {
 			);
 
 			let vars = {
-				color: annotation.color || '',
+				color: Zotero.Utilities.htmlSpecialChars(annotation.color || ''),
 				// Include quotation marks by default, but allow to disable with `quotes='false'`
 				highlight: (attrs) => attrs.quotes === 'false' ? highlightHTML : quotedHighlightHTML,
 				comment: commentHTML,
 				citation: citationHTML,
 				image: imageHTML,
-				tags: (attrs) => (annotation.tags && annotation.tags.map(tag => tag.name) || []).join(attrs.join || ' ')
+				tags: (attrs) => (annotation.tags && annotation.tags.map(tag => Zotero.Utilities.htmlSpecialChars(tag.name)) || []).join(attrs.join || ' ')
 			};
 
 			let templateHTML = lazy.generateHTMLFromTemplate(template, vars);
@@ -2006,7 +2017,7 @@ class EditorInstanceUtilities {
 
 	formatCitation(citation) {
 		return '(' + citation.citationItems.map((x) => {
-			return `<span class="citation-item">${this._formatCitationItemPreview(x)}</span>`;
+			return `<span class="citation-item">${Zotero.Utilities.htmlSpecialChars(this._formatCitationItemPreview(x))}</span>`;
 		}).join('; ') + ')';
 	}
 }

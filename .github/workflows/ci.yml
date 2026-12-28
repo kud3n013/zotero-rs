@@ -149,6 +149,7 @@ jobs:
         if: matrix.shard == 'smb'
         timeout-minutes: 10
         run: |
+          sudo apt-get update
           sudo apt install -y --no-install-recommends samba cifs-utils
           sudo mkdir -p /srv/zotero-smb /mnt/zotero-smb
           sudo chown $(whoami) /srv/zotero-smb
@@ -166,6 +167,7 @@ jobs:
         if: matrix.shard == 'nfs'
         timeout-minutes: 10
         run: |
+          sudo apt-get update
           sudo apt install -y --no-install-recommends nfs-kernel-server
           sudo mkdir -p /srv/zotero-nfs /mnt/zotero-nfs
           sudo chown $(whoami) /srv/zotero-nfs
@@ -292,9 +294,11 @@ jobs:
         with:
           node-version: 24
 
-      # Git Bash has unzip but not zip, which fetch_xulrunner needs to repack omni.ja
-      - name: Install zip
-        run: choco install zip --no-progress -y
+      # fetch_xulrunner needs zip to repack omni.ja, and the build runs unzip from cmd.exe
+      # (via Node's exec()) to extract the prebuilt reader, note-editor, and document-worker
+      # builds, so both have to be on the Windows PATH
+      - name: Install zip and unzip
+        run: choco install zip unzip --no-progress -y
 
       - name: Cache xulrunner
         id: xulrunner-cache

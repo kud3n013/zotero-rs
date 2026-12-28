@@ -15,7 +15,6 @@ export var ZOTERO_CONFIG = {
 	API_VERSION: 3,
 	CONNECTOR_MIN_VERSION: '5.0.39', // show upgrade prompt for requests from below this version
 	PREF_BRANCH: 'extensions.zotero.',
-	BOOKMARKLET_ORIGIN: 'https://www.zotero.org',
 	BOOKMARKLET_URL: 'https://www.zotero.org/bookmarklet/',
 	START_URL: "https://www.zotero.org/start",
 	QUICK_START_URL: "https://www.zotero.org/support/quick_start_guide",
@@ -33,5 +32,6 @@ export var ZOTERO_CONFIG = {
 	PLUGINS_URL: 'https://www.zotero.org/support/plugins',
 	PLUGIN_BLOCKLIST_URL: 'https://plugins.zotero.org/blocked-plugins.json',
 	NEW_FEATURES_URL: 'https://www.zotero.org/blog/zotero-{version}/',
-	READ_ALOUD_URL: 'https://www.zotero.org/settings/readaloud'
+	READ_ALOUD_URL: 'https://www.zotero.org/settings/readaloud',
+	STORAGE_SETTINGS_URL: 'https://www.zotero.org/settings/storage'
 };

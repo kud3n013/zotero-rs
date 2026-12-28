@@ -151,7 +151,7 @@
 <!ENTITY zotero.selectitems.select.label "确定">
 
 <!ENTITY zotero.bibliography.title "创建引注/参考文献表">
-<!ENTITY zotero.bibliography.style.label "参考文献样式:">
+<!ENTITY zotero.bibliography.style.label "参考文献样式：">
 <!ENTITY zotero.bibliography.manageStyles "管理样式…">
 <!ENTITY zotero.bibliography.locale.label "语言：">
 <!ENTITY zotero.bibliography.outputMode "输出模式:">
@@ -299,7 +299,6 @@
 <!ENTITY zotero.context.addChildNoteFromAnnotations "通过注释添加条目笔记">
 <!ENTITY zotero.context.addStandaloneNote "添加独立笔记">
 <!ENTITY zotero.context.addStandaloneNoteFromAnnotations "通过注释添加独立笔记">
-<!ENTITY zotero.context.editInWindow "在独立窗口编辑">
 
 <!ENTITY zotero.pdfReader.firstPage "首页">
 <!ENTITY zotero.pdfReader.lastPage "尾页">

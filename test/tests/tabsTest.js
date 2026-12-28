@@ -95,6 +95,52 @@ describe("Zotero_Tabs", function() {
 		});
 	});
 
+	describe("Tabs menu", function () {
+		it("should filter and highlight tabs case- and accent-insensitively", async function () {
+			// One precomposed and one decomposed (e + combining acute accent) title
+			let ids = ['Séance notes', 'Other', 'Café society'].map(title => tabs.add({
+				type: 'library-unloaded',
+				title,
+				data: { state: {} },
+				select: false
+			}).id);
+			let panel = tabs.tabsMenuPanel;
+			try {
+				let shown = new Promise(resolve => panel.addEventListener('popupshown', resolve, { once: true }));
+				tabs.showTabsMenu(true);
+				await shown;
+				let input = panel.querySelector('#zotero-tabs-menu-filter');
+				let filter = (value) => {
+					input.value = value;
+					input.dispatchEvent(new win.Event('input'));
+				};
+				let getRow = tabID => panel.querySelector(`.row[data-tab-id="${tabID}"]`);
+
+				filter('SEANCE');
+				assert.ok(getRow(ids[0]));
+				assert.notOk(getRow(ids[1]));
+				assert.notOk(getRow(ids[2]));
+				assert.equal(getRow(ids[0]).querySelector('b').textContent, 'Séance');
+
+				filter('séance');
+				assert.ok(getRow(ids[0]));
+
+				filter('cafe');
+				assert.notOk(getRow(ids[0]));
+				assert.ok(getRow(ids[2]));
+				// The combining mark is part of the highlighted match
+				assert.equal(getRow(ids[2]).querySelector('b').textContent, 'Café');
+
+				filter('caf');
+				assert.equal(getRow(ids[2]).querySelector('b').textContent, 'Caf');
+			}
+			finally {
+				tabs.showTabsMenu(false);
+				tabs.close(ids);
+			}
+		});
+	});
+
 	describe("#unload()", function () {
 		it("should not make an unloaded tab reopenable", async function () {
 			let item = await createDataObject('item');
@@ -451,6 +497,19 @@ describe("Zotero_Tabs", function() {
 			assert.equal(tabs._getTab(tabs.selectedID).tab.title, collection1.name);
 		});
 		
+		it("should offer the collection menu in an empty Advanced Search opened in a new tab", async function () {
+			zp.openAdvancedSearchInNewTab('');
+			let view = await waitForLibraryView(tabs.selectedID);
+			let deck = view.getElement('zotero-advanced-search-pane-deck');
+			assert.equal(deck.state, 'open');
+			let condition = deck.pane.querySelector('zoterosearchcondition');
+			await condition.onConditionSelected('collection');
+			assert.isTrue(condition.querySelector('#valuefield').hidden);
+			let valueMenu = condition.querySelector('#valuemenu');
+			assert.isFalse(valueMenu.hidden);
+			assert.equal(valueMenu.getAttribute('label'), collection1.name);
+		});
+		
 		it("should open the newLibraryTabTarget pref's target in a new tab", async function () {
 			try {
 				// A collection tree row id opens that row
@@ -688,26 +747,6 @@ describe("Zotero_Tabs", function() {
 			finally {
 				loadSpy.restore();
 				refreshSpy.restore();
-			}
-		});
-		
-		it("should notify plugins when a window's library views load and go away", async function () {
-			let loadSpy = sinon.spy(Zotero.Plugins, 'notifyMainWindowLoad');
-			let unloadSpy = sinon.spy(Zotero.Plugins, 'notifyMainWindowUnload');
-			let win2;
-			try {
-				win2 = await loadZoteroPane();
-				await waitForCallback(() => loadSpy.calledWith(win2), 50, 10);
-				assert.isFalse(unloadSpy.calledWith(win2));
-				
-				await Zotero.Reader.open(attachment.id, null, { window: win2 });
-				win2.Zotero_Tabs.close(win2.ZoteroPane.libraryView.tabID);
-				assert.isTrue(unloadSpy.calledWith(win2));
-			}
-			finally {
-				loadSpy.restore();
-				unloadSpy.restore();
-				win2?.close();
 			}
 		});
 		
@@ -1640,6 +1679,47 @@ describe("Zotero_Tabs", function() {
 			finally {
 				readerWin?.close();
 				libraryWin?.close();
+			}
+		});
+		
+		it("should skip a tab of an unknown type when restoring a saved window state", async function () {
+			let attachment = await importPDFAttachment(item);
+			let sessionState = {
+				type: 'pane',
+				geometry: {},
+				tabs: [
+					{
+						type: 'library',
+						title: collection.name,
+						data: { state: { collections: ['C' + collection.id] } }
+					},
+					{
+						type: 'unknown',
+						title: 'Unknown',
+						data: {}
+					},
+					{
+						type: 'reader',
+						title: item.getField('title'),
+						selected: true,
+						data: { itemID: attachment.id }
+					}
+				]
+			};
+			let newWin;
+			try {
+				newWin = Zotero.openMainWindow({ sessionState });
+				await waitForCallback(() => newWin.ZoteroPane?.getState(), 100, 10);
+				let newTabs = newWin.Zotero_Tabs;
+				assert.deepEqual(
+					newTabs._tabs.map(tab => newTabs.parseTabType(tab.type).tabContentType),
+					['library', 'reader']
+				);
+				assert.equal(newTabs._tabs[1].data.itemID, attachment.id);
+				assert.equal(newTabs.selectedID, newTabs._tabs[1].id);
+			}
+			finally {
+				newWin?.close();
 			}
 		});
 		

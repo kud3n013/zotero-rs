@@ -2581,6 +2581,18 @@ Zotero.Schema = new function () {
 			// Retry all queued objects immediately on upgrade
 			await Zotero.Sync.Data.Local.resetSyncQueueTries();
 			
+			// Remove markers from item data that older versions could have synced since the
+			// last run
+			try {
+				let { removeMarkupMarkers } = ChromeUtils.importESModule(
+					'chrome://zotero/content/xpcom/sync/markupMarkers.mjs'
+				);
+				await removeMarkupMarkers();
+			}
+			catch (e) {
+				Zotero.logError(e);
+			}
+			
 			// Update version
 			await _updateLastClientVersion();
 			
@@ -3856,6 +3868,21 @@ Zotero.Schema = new function () {
 						await Zotero.DB.queryAsync(`ALTER TABLE ${table} ADD COLUMN clientVersion INT NOT NULL DEFAULT 0`);
 					}
 				}
+			}
+			
+			else if (i == 132) {
+				if (!(await Zotero.DB.columnExists('syncedSettings', 'clientVersion'))) {
+					await Zotero.DB.queryAsync("ALTER TABLE syncedSettings ADD COLUMN clientVersion INT NOT NULL DEFAULT 0");
+				}
+				// Give existing settings the next client version of their library
+				await Zotero.DB.queryAsync("UPDATE libraries SET clientVersion = clientVersion + 1 WHERE libraryID IN (SELECT libraryID FROM syncedSettings WHERE clientVersion = 0)");
+				await Zotero.DB.queryAsync("UPDATE syncedSettings SET clientVersion = (SELECT clientVersion FROM libraries WHERE libraryID = syncedSettings.libraryID) WHERE clientVersion = 0");
+			}
+			
+			else if (i == 133) {
+				await Zotero.DB.queryAsync("ALTER TABLE groups ADD COLUMN owner INT");
+				// Force all groups to resync so owner is populated from the API
+				await Zotero.DB.queryAsync("UPDATE groups SET version = 0");
 			}
 		}
 		

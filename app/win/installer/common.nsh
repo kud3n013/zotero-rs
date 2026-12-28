@@ -5466,7 +5466,7 @@ FunctionEnd
             ${EndIf}
 
             ${If} ${FileExists} "$SMPROGRAMS\$R5"
-              ShellLink::GetShortCutTarget "$SMPROGRAMS\$$R5"
+              ShellLink::GetShortCutTarget "$SMPROGRAMS\$R5"
               Pop $R4
               Push $R4
               Call GetLongPath
@@ -5496,6 +5496,29 @@ FunctionEnd
               Pop $R4
               ${If} "$R4" == "$R9" ; link path == install path
                 ApplicationID::Set "$QUICKLAUNCH\$R5" "$R8"
+                Pop $R4
+              ${EndIf}
+            ${EndIf}
+          ${Loop}
+
+          ; Update the Desktop shortcuts' App ID for this application
+          StrCpy $R2 -1
+          ${Do}
+            IntOp $R2 $R2 + 1 ; Increment the counter
+            ClearErrors
+            ReadINIStr $R5 "$R6" "DESKTOP" "Shortcut$R2"
+            ${If} ${Errors}
+              ${ExitDo}
+            ${EndIf}
+
+            ${If} ${FileExists} "$DESKTOP\$R5"
+              ShellLink::GetShortCutTarget "$DESKTOP\$R5"
+              Pop $R4
+              Push $R4
+              Call GetLongPath
+              Pop $R4
+              ${If} "$R4" == "$R9" ; link path == install path
+                ApplicationID::Set "$DESKTOP\$R5" "$R8"
                 Pop $R4
               ${EndIf}
             ${EndIf}
@@ -5612,4 +5635,93 @@ FunctionEnd
   Call UpdateShortcutAppModelIDs
   Pop ${_RESULT}
   !verbose pop
+!macroend
+
+/**
+ * Sets $AppUserModelID to the application user model ID for this install, a
+ * hash of the install path, and stores it as root/_REG_PATH/"_INSTALL_PATH" =
+ * "hash" in HKLM, or HKCU if HKLM isn't writable. The application computes the
+ * same hash and reads this registry value, so shortcuts stamped with
+ * $AppUserModelID group with the application's windows. On failure,
+ * $AppUserModelID is set to an empty string. Requires CityHash.
+ *
+ * @param   _INSTALL_PATH
+ *          The application's install directory
+ * @param   _REG_PATH
+ *          The HKLM/HKCU agnostic registry path where the hash is stored,
+ *          e.g., "Software\Mozilla\Zotero\TaskBarIDs"
+ */
+!macro InitHashAppModelId
+  !ifndef ${_MOZFUNC_UN}InitHashAppModelId
+    !ifndef InitHashAppModelId
+      Var AppUserModelID
+    !endif
+
+    !verbose push
+    !verbose ${_MOZFUNC_VERBOSE}
+    !define ${_MOZFUNC_UN}InitHashAppModelId "!insertmacro ${_MOZFUNC_UN}InitHashAppModelIdCall"
+
+    Function ${_MOZFUNC_UN}InitHashAppModelId
+      ; stack: installpath, regpath
+      Exch $R9 ; stack: $R9, regpath | $R9 = installpath
+      Exch 1   ; stack: regpath, $R9
+      Exch $R8 ; stack: $R8, $R9     | $R8 = regpath
+
+      Push $R9
+      Call ${_MOZFUNC_UN}GetLongPath
+      Pop $R9
+      CityHash::GetCityHash64 "$R9"
+      Pop $AppUserModelID
+      ${If} $AppUserModelID == "error"
+        StrCpy $AppUserModelID ""
+      ${Else}
+        ClearErrors
+        WriteRegStr HKLM "$R8" "$R9" "$AppUserModelID"
+        ${If} ${Errors}
+          ClearErrors
+          WriteRegStr HKCU "$R8" "$R9" "$AppUserModelID"
+        ${EndIf}
+      ${EndIf}
+
+      ClearErrors
+      Exch $R8
+      Exch 1
+      Exch $R9
+    FunctionEnd
+
+    !verbose pop
+  !endif
+!macroend
+
+!macro InitHashAppModelIdCall _INSTALL_PATH _REG_PATH
+  !verbose push
+  !verbose ${_MOZFUNC_VERBOSE}
+  Push "${_REG_PATH}"
+  Push "${_INSTALL_PATH}"
+  Call InitHashAppModelId
+  !verbose pop
+!macroend
+
+!macro un.InitHashAppModelIdCall _INSTALL_PATH _REG_PATH
+  !verbose push
+  !verbose ${_MOZFUNC_VERBOSE}
+  Push "${_REG_PATH}"
+  Push "${_INSTALL_PATH}"
+  Call un.InitHashAppModelId
+  !verbose pop
+!macroend
+
+!macro un.InitHashAppModelId
+  !ifndef un.InitHashAppModelId
+    !verbose push
+    !verbose ${_MOZFUNC_VERBOSE}
+    !undef _MOZFUNC_UN
+    !define _MOZFUNC_UN "un."
+
+    !insertmacro InitHashAppModelId
+
+    !undef _MOZFUNC_UN
+    !define _MOZFUNC_UN
+    !verbose pop
+  !endif
 !macroend
